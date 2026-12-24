@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.3.2] - 2026-12-23
+
+### Fixed
+
+- Audio.cpp model cards now show known download estimates across runtime versions when the package files match. This restores sizes for all five Fish Audio Drama 3 variants.
+
+### Changed
+
+- Updated the [Audio.cpp model tables](docs/AUDIO_CPP_MODELS.md) for [v0.9.9](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9), covering 113 families and 406 packages. Refreshed download sizes, release dates, languages and license details.
+
 ## [6.3.1] - 2026-12-18
 
 ### Added
