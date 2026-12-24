@@ -1,22 +1,17 @@
-"""
-📝 Phoneme Text Normalizer Node
-
-A universal text preprocessing node for multilingual TTS that handles special characters,
-phonemization, and text normalization for languages like Polish, German, French, Spanish, etc.
-
-This node provides various text transformation methods to make multilingual text compatible
-with TTS models that may have been trained on different character sets or phoneme representations.
-"""
+"""Inspect and transform text independently of a speech engine."""
 
 import re
-import unicodedata
-from typing import Dict, List, Tuple, Optional
+from typing import Tuple
+
 
 class PhonemeTextNormalizer:
-    """
-    Universal text normalizer for multilingual TTS preprocessing.
-    Handles special characters, phonemization, and text transformations.
-    """
+    DISPLAY_NAME = "📝 Text Normalization & Phonemization"
+    SEARCH_ALIASES = ["Phoneme Text Normalizer", "IPA", "Unicode Decomposition"]
+    DESCRIPTION = (
+        "Inspect spelling, accents or eSpeak pronunciation without generating audio. "
+        "Connect normalized_text to Preview as Text to see the result. "
+        "Most TTS models expect ordinary text, and extra conversion can hurt pronunciation."
+    )
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -25,21 +20,21 @@ class PhonemeTextNormalizer:
                 "text": ("STRING", {
                     "multiline": True,
                     "default": "Enter your text here. Examples:\nPolish: Cześć, jak się masz?\nGerman: Schöne Grüße aus München!\nFrench: Bonjour, comment allez-vous?",
-                    "tooltip": "Input text to normalize for TTS processing.\n\nSupports multilingual text with special characters like:\n• Polish: ą, ć, ę, ł, ń, ó, ś, ź, ż\n• German: ä, ö, ü, ß\n• French: à, é, ê, ç, etc.\n• And many other languages\n\nConnect this to any TTS engine for improved pronunciation."
+                    "tooltip": "Enter text with its original accents. Connect the output to Preview as Text to inspect the result without running a TTS engine."
                 }),
                 "method": (["Pass-through", "Unicode Decomposition", "IPA Phonemization", "Character Mapping"], {
-                    "default": "Unicode Decomposition",
-                    "tooltip": "Text processing method to apply:\n\n• Pass-through: No processing (original text)\n• Unicode Decomposition: ą→a̧, ć→ć (recommended for most cases)\n• IPA Phonemization: Full phonetic conversion (ą→ɔ̃, requires espeak)\n• Character Mapping: ASCII fallback (ą→a, ć→c)\n\nStart with Unicode Decomposition - it fixes most pronunciation issues."
+                    "default": "Pass-through",
+                    "tooltip": "Pass-through keeps the original text.\nUnicode Decomposition splits supported accents from letters. The result can look identical.\nIPA Phonemization shows eSpeak’s pronunciation and stops with an error if conversion fails. Only send IPA to models that accept it.\nCharacter Mapping simplifies spelling and can change pronunciation."
                 }),
                 "language": (["Auto-detect", "Polish", "German", "French", "Spanish", "Portuguese", "Italian", "Czech", "Slovak", "Hungarian", "Norwegian", "Swedish", "Danish", "Finnish", "Dutch", "English"], {
                     "default": "Auto-detect",
-                    "tooltip": "Language for processing (affects IPA Phonemization):\n\n• Auto-detect: Automatically detects language from text\n• Manual selection: Choose specific language for better accuracy\n\nLanguage detection looks for special characters:\n• Polish: ą, ę, ć, ł, etc.\n• German: ä, ö, ü, ß\n• French: à, é, ê, ç, etc.\n\nOnly affects IPA Phonemization method."
+                    "tooltip": "Only affects IPA. Select the spoken language for reliable results. Auto-detect guesses from accented letters and defaults to English. Portuguese uses the pt voice."
                 }),
                 "show_debug": ("BOOLEAN", {
                     "default": True,
                     "label_on": "Show Before/After",
                     "label_off": "Hide Debug Info",
-                    "tooltip": "Show debug information in console:\n\n• Original vs normalized text comparison\n• Character-by-character changes\n• Detected language (when auto-detecting)\n• Processing method used\n\nHelpful for testing which method works best for your language.\nDisable for cleaner console output in production."
+                    "tooltip": "Log a short before-and-after preview in the ComfyUI console when text changes. IPA errors are always shown."
                 })
             }
         }
@@ -178,73 +173,50 @@ class PhonemeTextNormalizer:
         return result
 
     def apply_ipa_phonemization(self, text: str, language: str) -> str:
-        """Apply IPA phonemization using the same method as the reference Polish F5-TTS"""
-        import re
+        """Try both eSpeak bindings, but never substitute a different text format."""
+        lang_codes = {
+            'polish': 'pl', 'german': 'de', 'french': 'fr', 'spanish': 'es',
+            'portuguese': 'pt', 'italian': 'it', 'czech': 'cs', 'slovak': 'sk',
+            'hungarian': 'hu', 'norwegian': 'no', 'swedish': 'sv', 'danish': 'da',
+            'finnish': 'fi', 'dutch': 'nl', 'english': 'en'
+        }
 
-        # Try standard phonemizer first (Linux/Mac/standard)
+        lang_code = lang_codes.get(language.lower(), 'en')
+
         try:
             from phonemizer import phonemize
 
-            # Map language names to codes (same as reference)
-            lang_codes = {
-                'polish': 'pl', 'german': 'de', 'french': 'fr', 'spanish': 'es',
-                'portuguese': 'pt', 'italian': 'it', 'czech': 'cs', 'slovak': 'sk',
-                'hungarian': 'hu', 'norwegian': 'no', 'swedish': 'sv', 'danish': 'da',
-                'finnish': 'fi', 'dutch': 'nl', 'english': 'en'
-            }
-
-            lang_code = lang_codes.get(language.lower(), 'en')
-
-            # Use exact same parameters as reference implementation
             ipa_text = phonemize(
-                text,
-                language=lang_code,
-                backend='espeak',
-                strip=False,
-                preserve_punctuation=True,
-                with_stress=True
+                text, language=lang_code, backend="espeak", strip=False,
+                preserve_punctuation=True, with_stress=True,
             )
-
-            # Apply same cleanup as reference implementation
-            # Remove language markings like (en), (cmn), (de), (pl), (ru)
-            ipa_text = re.sub(r'\([a-z]{2,3}\)', '', ipa_text)
-            ipa_text = re.sub(r'tʃˈaɪniːzlˈe̞tə', '', ipa_text)
-            ipa_text = re.sub(r'tʃˈaɪniːzɭˈetə', '', ipa_text)
-            ipa_text = re.sub(r'dʒˈapəniːzlˈe̞tə', '', ipa_text)
-            ipa_text = re.sub(r'dʒˈapəniːzɭˈetə', '', ipa_text)
-
-            return ipa_text
-
-        except Exception as e1:
-            # Try Windows-specific espeak-phonemizer-windows as fallback
+        except Exception as standard_error:
             try:
                 from espeak_phonemizer import Phonemizer
 
-                # Map language names to espeak voice codes
-                voice_map = {
-                    'polish': 'pl', 'german': 'de', 'french': 'fr', 'spanish': 'es',
-                    'portuguese': 'pt', 'italian': 'it', 'czech': 'cs', 'slovak': 'sk',
-                    'hungarian': 'hu', 'norwegian': 'no', 'swedish': 'sv', 'danish': 'da',
-                    'finnish': 'fi', 'dutch': 'nl', 'english': 'en'
-                }
+                ipa_text = Phonemizer().phonemize(text, voice=lang_code)
+            except Exception as windows_error:
+                raise RuntimeError(
+                    f"IPA phonemization failed for {language} ({lang_code}). "
+                    "Check that eSpeak NG and a supported phonemizer are installed in ComfyUI "
+                    "and that the selected language is available. "
+                    f"phonemizer: {standard_error}. espeak_phonemizer: {windows_error}"
+                ) from windows_error
 
-                voice = voice_map.get(language.lower(), 'en')
-                phonemizer = Phonemizer()
-                ipa_text = phonemizer.phonemize(text, voice=voice)
+        ipa_text = ipa_text or ""
+        # Remove language markers and spoken script names from the eSpeak output.
+        ipa_text = re.sub(r'\([a-z]{2,3}\)', '', ipa_text)
+        ipa_text = re.sub(r'tʃˈaɪniːzlˈe̞tə', '', ipa_text)
+        ipa_text = re.sub(r'tʃˈaɪniːzɭˈetə', '', ipa_text)
+        ipa_text = re.sub(r'dʒˈapəniːzlˈe̞tə', '', ipa_text)
+        ipa_text = re.sub(r'dʒˈapəniːzɭˈetə', '', ipa_text)
 
-                # Apply same cleanup as reference implementation
-                ipa_text = re.sub(r'\([a-z]{2,3}\)', '', ipa_text)
-                ipa_text = re.sub(r'tʃˈaɪniːzlˈe̞tə', '', ipa_text)
-                ipa_text = re.sub(r'tʃˈaɪniːzɭˈetə', '', ipa_text)
-                ipa_text = re.sub(r'dʒˈapəniːzlˈe̞tə', '', ipa_text)
-                ipa_text = re.sub(r'dʒˈapəniːzɭˈetə', '', ipa_text)
-
-                return ipa_text
-
-            except Exception as e2:
-                print(f"⚠️ Both phonemizers failed - standard: {e1}, windows: {e2}")
-                print("⚠️ Falling back to Unicode decomposition")
-                return self.apply_unicode_decomposition(text)
+        if not ipa_text.strip():
+            raise RuntimeError(
+                f"IPA phonemization returned no pronunciation for {language} ({lang_code}). "
+                "Check the selected language and enter text with pronounceable words."
+            )
+        return ipa_text
 
     def normalize_text(self, text: str, method: str, language: str, show_debug: bool = True) -> Tuple[str]:
         """Main normalization function"""
@@ -253,8 +225,7 @@ class PhonemeTextNormalizer:
 
         original_text = text
 
-        # Auto-detect language if requested
-        if language == "Auto-detect":
+        if method == "IPA Phonemization" and language == "Auto-detect":
             detected_lang = self.detect_language(text)
             if show_debug:
                 print(f"🔍 Auto-detected language: {detected_lang}")
@@ -280,9 +251,10 @@ class PhonemeTextNormalizer:
 
         # Show debug information if requested
         if show_debug and normalized_text != original_text:
-            print(f"📝 Phoneme Text Normalizer")
+            print(self.DISPLAY_NAME)
             print(f"   Method: {method}")
-            print(f"   Language: {detected_lang if language == 'Auto-detect' else language}")
+            if method == "IPA Phonemization":
+                print(f"   Language: {detected_lang}")
             print(f"   Original:   '{original_text[:100]}{'...' if len(original_text) > 100 else ''}'")
             print(f"   Normalized: '{normalized_text[:100]}{'...' if len(normalized_text) > 100 else ''}'")
 
@@ -306,5 +278,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "PhonemeTextNormalizer": "📝 Phoneme Text Normalizer"
+    "PhonemeTextNormalizer": PhonemeTextNormalizer.DISPLAY_NAME
 }

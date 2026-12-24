@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.3.3
+# TTS Audio Suite v6.3.4
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -209,7 +209,7 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
   - [OmniVoice + Visual Tag Builder](#omnivoice--visual-tag-builder)
   - [VoxCPM - V2, 1.5, and Legacy 0.5B](#voxcpm---v2-15-and-legacy-05b)
   - [Echo-TTS Voice Cloning](#echo-tts-voice-cloning)
-  - [Phoneme Text Normalizer](#phoneme-text-normalizer)
+  - [Text Normalization & Phonemization](#text-normalization--phonemization)
   - [Multiline TTS Tag Editor and Per-Segment Parameter Switching](#multiline-tts-tag-editor-and-per-segment-parameter-switching)
 - [🚀 Quick Start](#-quick-start)
 - [Installation](#installation)
@@ -1221,31 +1221,22 @@ Use [Unified ✏️ ASR Transcribe + SRT Builder](example_workflows/Unified%20�
 </details>
 
 <details>
-<summary><h3>Phoneme Text Normalizer</h3></summary>
+<summary><h3>Text Normalization &amp; Phonemization</h3></summary>
 
-**NEW in v4.10.0**: Universal multilingual text preprocessing node for improved TTS pronunciation quality across languages!
+Use **📝 Text Normalization & Phonemization** under **TTS Audio Suite → Text** to inspect spelling, convert accents or see how eSpeak would pronounce a word. This optional utility outputs a string and works without a speech engine. Existing workflows retain the settings saved under the former name, **Phoneme Text Normalizer**.
 
-* **📝 Phoneme Text Normalizer Node**: Standalone text processing node with multiple normalization methods
-* **🌍 Universal Language Support**: Handles special characters for Polish, German, French, Spanish, Czech, Nordic languages, and more
-* **🔄 Multiple Processing Methods**:
-  - **Pass-through**: No processing (original text)
-  - **Unicode Decomposition**: Converts special characters to base + diacritical marks
-  - **IPA Phonemization**: Full International Phonetic Alphabet conversion using espeak
-  - **Character Mapping**: ASCII fallback for maximum compatibility
-* **🧠 Auto-Language Detection**: Automatically detects input language based on character patterns
-* **🖥️ Cross-Platform Support**: Works on Windows (espeak-phonemizer-windows), Linux/Mac (phonemizer + system espeak)
-* **🔗 Engine Integration**: Compatible with all TTS engines - F5-TTS, ChatterBox, Higgs Audio 2, VibeVoice, IndexTTS-2
+**Try it with a text preview.** Connect `normalized_text` to **Preview as Text**, enter `pão de queijo`, select **IPA Phonemization** and choose **Portuguese**. Run the workflow to see the International Phonetic Alphabet (IPA) transcription. This shows how eSpeak interprets the words. A speech model may pronounce them differently.
 
-**Perfect for:**
+| Method | What to expect |
+| --- | --- |
+| **Pass-through** (default) | Returns the original text for comparison. |
+| **Unicode Decomposition** | Separates supported accents from letters. For example, `ã` becomes `a` plus a combining tilde. They can look identical on screen. |
+| **IPA Phonemization** | Uses eSpeak to transcribe pronunciation. Only this mode uses the language selector. Auto-detect guesses from accented letters and falls back to English. Choose the language explicitly for short phrases. |
+| **Character Mapping** | Simplifies supported spellings, such as `pão` to `pao`. This can change pronunciation or meaning. |
 
-- Improving Polish, German, French pronunciation in F5-TTS
-- Processing multilingual content with special characters
-- Standardizing text input across different TTS engines
-- Converting text to phonemic representation for better synthesis
+**If IPA conversion fails**, the node stops with an error instead of returning decomposed spelling. Check that eSpeak NG and a supported phonemizer are available in your ComfyUI installation. If the error says there was no pronunciation, check the language and try a word or sentence. Errors are visible even with debug output off.
 
-> **⚠️ Experimental Feature**: This is a new experimental feature - user feedback needed to validate pronunciation improvements across different languages. Please test with your target languages and report results!
-
-**📖 Try the workflow**: [F5 TTS integration + 📝 Phoneme Text Normalizer](example_workflows/F5%20TTS%20integration%20+%20📝%20Phoneme%20Text%20Normalizer.json)
+**For speech generation, start with ordinary text.** ChatterBox 23-language and F5-Polish (multi3) already prepare their own input. In our F5-PT-BR tests, splitting accents made pronunciation worse. Only send IPA to a model that explicitly accepts it.
 
 </details>
 
@@ -1777,7 +1768,6 @@ Your support helps maintain and improve this project for the entire community!
 | **⚙️ Audio8 TTS Engine Integration** | Pigeon dialogue in Text and SRT with exact-transcript voices, pauses and sampling controls | ✅ | [📁 JSON](example_workflows/Audio8%20TTS%20Engine%20Integration.json) |
 | **⚙️ TADA Engine Integration** | Text and SRT with character voices, parameter switching and pauses | ✅ **New in v6.1** | [📁 JSON](example_workflows/TADA%20Engine%20Integration.json) · [Guide](docs/TADA_ENGINE_GUIDE.md) |
 | **🌈 IndexTTS-2 Integration**          | IndexTTS-2 engine with advanced emotion control                                                               | ✅ **New in v4.9**    | [📁 JSON](example_workflows/🌈%20IndexTTS-2%20integration.json)                                                     |
-| **📝 F5 TTS + Text Normalizer**        | F5-TTS with multilingual text processing and phonemization                                                    | ✅ **New in v4.10.0** | [📁 JSON](example_workflows/F5%20TTS%20integration%20+%20📝%20Phoneme%20Text%20Normalizer.json)                     |
 | **Qwen3 integration + ASR**            | Qwen3-TTS voice generation with ASR transcription                                                             | ✅ **New in v4.21**   | [📁 JSON](example_workflows/Qwen3%20integration%20+%20ASR.json)                                                     |
 | **⚙️ GigaAM ASR Integration**          | Local transcription and timed subtitles with Text to SRT Builder                                              | ✅ **New in v5.12.0** | [📁 JSON](example_workflows/GigaAM%20ASR%20Transcribe.json)                                                         |
 | **VibeVoice Integration**              | VibeVoice long-form TTS with multi-speaker support                                                            | ✅ **Compatible**     | [📁 JSON](example_workflows/VibeVoice%20integration.json)                                                           |

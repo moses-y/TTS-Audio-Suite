@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.3.4] - 2026-12-24
+
+### Fixed
+
+- **IPA Phonemization** now stops with a clear error if conversion fails or returns no pronunciation. Previously, a failed conversion could silently return decomposed spelling and pass it to the next node as if it were IPA.
+
+### Changed
+
+- **Phoneme Text Normalizer** is now **📝 Text Normalization & Phonemization** under **TTS Audio Suite → Text**. New nodes start in **Pass-through** mode. Existing workflows keep their saved settings, and you can still search for the old name.
+- The tooltips and README show how to inspect IPA with **Preview as Text** without generating speech. Start with ordinary text for [ChatterBox 23-language](https://github.com/diodiogod/TTS-Audio-Suite/issues/54) and [F5-Polish](https://github.com/diodiogod/TTS-Audio-Suite/issues/22). Both handle preprocessing internally. In our F5-PT-BR tests, splitting accents made pronunciation worse.
+
+### Removed
+
+- Retired the outdated F5 example workflow and its preview because they recommended a separate phonemization step.
+
 ## [6.3.3] - 2026-12-24
 
 ### Fixed

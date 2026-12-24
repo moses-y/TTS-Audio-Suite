@@ -52,7 +52,7 @@ def polish_tokens(tokenizer, ref_text, gen_text):
     phonemizer = get_phonemizer()
 
     def ipa(text):
-        # Existing workflows may already supply stressed IPA via Phoneme Text Normalizer.
+        # Existing workflows may already supply stressed IPA via the text utility.
         if "ˈ" in text or "ˌ" in text:
             return text.strip()
         if not phonemizer.is_available():

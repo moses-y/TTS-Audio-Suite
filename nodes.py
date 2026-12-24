@@ -11,7 +11,7 @@ except ImportError:
     pass
 
 # Version and constants
-VERSION = "6.3.3"
+VERSION = "6.3.4"
 IS_DEV = False  # Set to False for release builds
 VERSION_DISPLAY = f"v{VERSION}" + (" (dev)" if IS_DEV else "")
 SEPARATOR = "=" * 70
@@ -608,7 +608,7 @@ try:
     PhonemeTextNormalizer = phoneme_text_normalizer_module.PhonemeTextNormalizer
     PHONEME_TEXT_NORMALIZER_AVAILABLE = True
 except Exception as e:
-    print(f"❌ Phoneme Text Normalizer failed: {e}")
+    print(f"❌ Text Normalization & Phonemization failed: {e}")
     PHONEME_TEXT_NORMALIZER_AVAILABLE = False
 
 try:
@@ -1003,7 +1003,7 @@ if DRAMABOX_TRAINING_CONFIG_AVAILABLE:
 # Register text processing nodes
 if PHONEME_TEXT_NORMALIZER_AVAILABLE:
     NODE_CLASS_MAPPINGS["PhonemeTextNormalizer"] = PhonemeTextNormalizer
-    NODE_DISPLAY_NAME_MAPPINGS["PhonemeTextNormalizer"] = "📝 Phoneme Text Normalizer"
+    NODE_DISPLAY_NAME_MAPPINGS["PhonemeTextNormalizer"] = PhonemeTextNormalizer.DISPLAY_NAME
 
 if ASR_PUNCTUATION_TRUECASE_AVAILABLE:
     NODE_CLASS_MAPPINGS["ASRPunctuationTruecaseNode"] = ASRPunctuationTruecaseNode

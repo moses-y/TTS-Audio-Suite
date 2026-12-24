@@ -125,7 +125,7 @@ class F5TTSEngineNode(BaseF5TTSNode):
                 "cross_fade_duration": cross_fade_duration,
                 "nfe_step": safe_nfe_step,
                 "cfg_strength": cfg_strength,
-                "auto_phonemization": False,  # Disabled - use 📝 Phoneme Text Normalizer node instead
+                "auto_phonemization": False,  # Legacy toggle. F5-Polish handles its own phonemization.
                 "engine_type": "f5tts"
             }
             

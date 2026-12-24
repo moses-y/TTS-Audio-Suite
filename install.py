@@ -1547,7 +1547,7 @@ class TTSAudioInstaller:
                     if result.returncode == 0:
                         self.log("IPA phonemization with system eSpeak is ready", "SUCCESS")
                     else:
-                        self.log("IPA phonemization is unavailable. The Phoneme Text Normalizer node needs system eSpeak.", "WARNING")
+                        self.log("IPA phonemization is unavailable. Install system eSpeak NG to use IPA in Text Normalization & Phonemization.", "WARNING")
                         if self.is_macos:
                             print("   brew install espeak-ng")
                         else:  # Linux
@@ -1557,7 +1557,7 @@ class TTSAudioInstaller:
                 except Exception as e:
                     self.log(f"Could not test phonemizer installation: {e}", "WARNING")
             else:
-                self.log("The Phoneme Text Normalizer node's IPA mode is unavailable because phonemizer setup failed.", "WARNING")
+                self.log("IPA mode in Text Normalization & Phonemization is unavailable because phonemizer setup failed.", "WARNING")
 
     def install_text_normalization(self):
         """Set up the normalization backends used by Dots and IndexTTS."""

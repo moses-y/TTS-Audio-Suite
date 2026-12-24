@@ -183,19 +183,7 @@ def get_phonemizer() -> UniversalPhonemizer:
 
 
 def should_use_phonemization(model_name: str, text_list: List[str], auto_phonemization: bool = None) -> bool:
-    """
-    DEPRECATED: Auto-phonemization is now disabled in favor of the dedicated
-    📝 Phoneme Text Normalizer node which gives users full control.
-
-    Args:
-        model_name: F5-TTS model name
-        text_list: List of text strings to analyze
-        auto_phonemization: Override for phonemization setting (from UI toggle)
-
-    Returns:
-        Always False - use 📝 Phoneme Text Normalizer node instead
-    """
-    # Always return False - users should use the dedicated Phoneme Text Normalizer node
+    """Legacy global switch. Model-specific preprocessing is handled by the engine."""
     return False
     # Check user setting first (UI toggle overrides everything)
     import os
