@@ -1,368 +1,1083 @@
 {
-  "checked_at": "2026-12-02",
-  "package_sizes": {
-    "audio8_asr_0_1b_safetensors": 663908188,
-    "audio8_tts_preview_0_6b_q8_0": 1429545312,
-    "audio8_tts_realistic_0_6b_bf16": 1890480128,
-    "audio8_tts_realistic_0_6b_q8_0": 1429460800,
-    "audio_flamingo_3_bf16": 16550564800,
-    "audio_flamingo_3_q4_k": 5459592448,
-    "audio_flamingo_3_q8_0": 9317321984,
-    "audio_flamingo_next_bf16": 16546111968,
-    "audio_flamingo_next_q4_k": 5455139584,
-    "audio_flamingo_next_q8_0": 9312869120,
-    "auk_base_f16": 3072580091,
-    "auk_base_f32": 6133657339,
-    "auk_base_q8_0": 1650789051,
-    "auk_flash_f16": 3072580091,
-    "auk_flash_f32": 6133657339,
-    "auk_flash_q8_0": 1650789051,
-    "auk_qwen_bf16": 7458804731,
-    "auk_qwen_q8_0": 4265395451,
-    "auk_vae_f32": 648795195,
-    "breeze_tts_2_bf16": 7342918784,
-    "breeze_tts_2_q4_0": 3794800192,
-    "breeze_tts_2_q8_0": 5079670336,
-    "canary_180m_flash_f32": 757871968,
-    "canary_180m_flash_q8_0": 249496928,
-    "chatterbox_f16": 3744365922,
-    "chatterbox_q8_0": 2088399204,
-    "chatterbox_safetensors": 7481936824,
-    "chatterbox_turbo_q8_0": 699102368,
-    "citrinet_asr_q8_0": 40575520,
-    "cohere_transcribe_bf16": 4134853376,
-    "cohere_transcribe_q4_0": 1534335744,
-    "cohere_transcribe_q8_0": 2438863616,
-    "confucius4_r2t2_f16": 4092155264,
-    "confucius4_r2t2_q4_k_m": 1186939968,
-    "confucius4_r2t2_q8_0": 2477512064,
-    "confucius4_r2t2_safetensors": 4092092714,
-    "confucius4_tts_orig": 8192757760,
-    "cosyvoice3_f32": 6995036864,
-    "cosyvoice3_q8_0": 2257658336,
-    "crisperwhisper_2_large_bf16": 3092563712,
-    "crisperwhisper_2_large_q4_k": 982302624,
-    "crisperwhisper_2_large_q8_0": 1716306528,
-    "dots_tts_edit_bf16": 4788786240,
-    "dots_tts_edit_q8_0": 2962805408,
-    "dots_tts_mf_bf16": 4791358304,
-    "dots_tts_mf_q8_0": 2965377472,
-    "dots_tts_soar_bf16": 4788732064,
-    "dots_tts_soar_q8_0": 2962751232,
-    "dramabox_q8_0": 18942803808,
-    "echo_tts_f16": 5546617696,
-    "echo_tts_q8_0": 3028207456,
-    "edda_v0_2_large_hurtig_safetensors": 3432274031,
-    "edda_v0_2_large_safetensors": 3091429981,
-    "firered_audio_orig": 25023730464,
-    "firered_audio_q8_0": 13974619296,
-    "fireredtts3_base_orig": 12301254464,
-    "fireredtts3_base_q8_0": 4180336192,
-    "fireredtts3_instruct_orig": 12264722272,
-    "fireredtts3_instruct_q8_0": 4149194336,
-    "fish_audio_s2_pro_bf16": 10229282400,
-    "fish_audio_s2_pro_q8_0": 6317915552,
-    "fish_drama3_q2_experts_q8_backbone": 17053647360,
-    "fish_drama3_q3_experts_q8_backbone": 20325204480,
-    "fish_drama3_q4_backbone": 23371670016,
-    "fish_drama3_q4_experts_q8_backbone": 24603394560,
-    "fish_drama3_small_iq3_xxs": 10460748576,
-    "fluid_speech_pro_clean_q8_0": 918042960,
-    "fluid_speech_pro_f16": 1259618624,
-    "fluid_speech_pro_q8_0": 918042928,
-    "fun_asr_nano_2512_f16": 1675708832,
-    "fun_asr_nano_2512_q8_0": 1045334432,
-    "fun_asr_nano_2512_safetensors": 1671205126,
-    "gigaam_multilingual_ctc_f16": 442339680,
-    "gigaam_multilingual_ctc_f32": 883071840,
-    "gigaam_multilingual_large_ctc_f16": 1172282848,
-    "gigaam_multilingual_large_ctc_f32": 2341443040,
-    "gigaam_v3_ctc_f16": 441594240,
-    "gigaam_v3_e2e_ctc_f16": 442520704,
-    "gigaam_v3_e2e_rnnt_f16": 449056064,
-    "gigaam_v3_rnnt_f16": 446260224,
-    "glm_tts_q8_0": 5143764640,
-    "gradium_phonon_31m_en_q8_0": 85460904,
-    "gradium_phonon_31m_en_safetensors": 103147952,
-    "gradium_phonon_40m_fr_q8_0": 95560883,
-    "gradium_phonon_40m_multilingual_q8_0": 95561324,
-    "granite5asr_q8_0": 504717376,
-    "granite5asr_safetensors": 948012281,
-    "granite_speech5_2b_q8_0": 3296803168,
-    "granite_speech5_2b_safetensors": 4633703395,
-    "haas_ja_v1_f16": 1232193568,
-    "haas_ja_v1_q8_0": 880730576,
-    "habibi_alg": 1403138544,
-    "habibi_egy": 1403243375,
-    "habibi_irq": 1403162613,
-    "habibi_mar": 1403152933,
-    "habibi_msa": 1403070770,
-    "habibi_sau": 1403148831,
-    "habibi_uae": 1403159087,
-    "habibi_unified": 1403201712,
-    "higgs_audio_stt_f16": 5367453248,
-    "higgs_audio_stt_q8_0": 3158310848,
-    "higgs_audio_tts_4b_bf16": 8501592736,
-    "higgs_audio_tts_4b_q8_0": 5095359136,
-    "hviske_asr_q8_0": 2436359808,
-    "hviske_asr_safetensors": 4132293306,
-    "hviske_asr_v6_bf16": 2803839744,
-    "hviske_asr_v6_q8_0": 1650365184,
-    "index_echo_s2tt_2b_orig": 5106065312,
-    "index_echo_s2tt_2b_q4_k": 2292544096,
-    "index_echo_s2tt_2b_q8_0": 3191468640,
-    "index_echo_s2tt_9b_orig": 19272908512,
-    "index_echo_s2tt_9b_q8_0": 11205586016,
-    "index_tts2_5_f16": 4547359840,
-    "index_tts2_5_orig": 7885098208,
-    "index_tts2_5_q8_0": 3502960096,
-    "index_tts2_f16": 4646905664,
-    "index_tts2_orig": 8084559360,
-    "index_tts2_q8_0": 3633895968,
-    "index_tts2_safetensors": 8084367138,
-    "inflect_micro_v2_orig": 72082592,
-    "irodori_tts_500m_v3_f16": 1254816224,
-    "irodori_tts_500m_v3_q8_0": 1093742688,
-    "irodori_tts_600m_v3_voicedesign_f16": 1463790784,
-    "irodori_tts_600m_v3_voicedesign_q8_0": 1272143168,
-    "irodori_tts_v4_1_anime_q8_0": 1112550112,
-    "irodori_tts_v4_1_small_mf_f16": 1768191712,
-    "irodori_tts_v4_1_small_mf_q8_0": 1368276320,
-    "irodori_tts_v4_small_f16": 1762151136,
-    "irodori_tts_v4_small_q8_0": 1368994144,
-    "kale_tts_1_nano_f32": 39357540,
-    "kale_tts_1_tiny_f32": 194146596,
-    "kitten_tts2_20261021_q4_0": 2638763488,
-    "kitten_tts2_20261021_q8_0": 3343404128,
-    "kitten_tts2_bf16": 4603425133,
-    "kitten_tts2_q4": 2273753549,
-    "kitten_tts2_q8_v2": 3282219341,
-    "kitten_tts_2_mini_f32": 388796544,
-    "kitten_tts_mini_0_8_orig": 302167648,
-    "kokoro_82m_bf16": 211956384,
-    "kokoro_82m_q8_0": 189550976,
-    "kroko_asr_community_q8_0": 167756928,
-    "kugelaudio_0_open_bf16": 17290741122,
-    "kugelaudio_0_open_q4_k": 5732997442,
-    "kugelaudio_0_open_q8_0": 9752398658,
-    "lfm2_audio_1_5b_f16": 3331991168,
-    "lfm2_audio_1_5b_jp_f16": 3302879040,
-    "lfm2_audio_1_5b_jp_f32": 6466303808,
-    "lfm2_audio_1_5b_jp_q4_0": 1072421248,
-    "lfm2_audio_1_5b_jp_q8_0": 1820023680,
-    "lfm2_audio_1_5b_q4_0": 1074794688,
-    "lfm2_audio_1_5b_q8_0": 1822397120,
-    "lfm3_audio_2b_bf16": 4037470944,
-    "lfm3_audio_2b_f16": 4037470944,
-    "lfm3_audio_2b_q4_0": 1387475936,
-    "lfm3_audio_2b_q4_k_m": 1437488096,
-    "lfm3_audio_2b_q8_0": 2184098784,
-    "m5_tts_50m_customvoice_f16": 999955584,
-    "m5_tts_50m_customvoice_q8_0": 938645536,
-    "m5_tts_50m_voiceclone_f16": 999954592,
-    "m5_tts_50m_voiceclone_q8_0": 938615872,
-    "magpie_tts_orig": 1912137280,
-    "magpie_tts_q8_0": 1562142912,
-    "maya1_orig": 6682824288,
-    "maya1_q8_0": 4040216160,
-    "meanvc2_120ms_40ms_f32": 1629326784,
-    "meanvc2_120ms_40ms_q4_k": 342368032,
-    "ming3_audio_tiny_bf16": 20177585376,
-    "ming3_audio_tiny_q4_k": 9966699744,
-    "ming3_audio_tiny_q8_0": 13665928416,
-    "ming_3_0_tts_0_5b_bf16": 2998284288,
-    "ming_3_0_tts_0_5b_q8_0": 1742280896,
-    "minimax_h3_q4_k": 32443213394,
-    "minimax_h3_q4_k_int8_dit": 34363425650,
-    "miocodec_f16": 452912544,
-    "miocodec_orig": 905709120,
-    "miocodec_q8_0": 299068928,
-    "miotts_1_7b_bf16": 3518537760,
-    "miotts_1_7b_orig": 3518537760,
-    "miotts_1_7b_q8_0": 2197332000,
-    "moonshine_streaming_medium_q8_0": 315584864,
-    "moonshine_streaming_medium_safetensors": 1065312372,
-    "moonshine_streaming_small_q8_0": 300622464,
-    "moonshine_streaming_small_safetensors": 562248876,
-    "moonshine_streaming_tiny_q8_0": 60409088,
-    "moonshine_streaming_tiny_safetensors": 177914798,
-    "moss_transcribe_diarize_bf16": 1833018080,
-    "moss_transcribe_diarize_q4_k": 758293216,
-    "moss_transcribe_diarize_q8_0": 1132110560,
-    "moss_tts_local_v1_5_bf16": 13367800768,
-    "moss_tts_local_v1_5_q8_0": 7512224256,
-    "moss_tts_nano_100m_bf16": 332428384,
-    "moss_tts_nano_100m_q8_0": 193343328,
-    "moss_tts_v15_bf16_codec_f16": 20545374656,
-    "moss_tts_v15_q4_k_codec_f16": 9258125760,
-    "moss_tts_v15_q8_0_codec_f16": 13184125376,
-    "moss_ttsd_bf16_codec_f16": 20276612064,
-    "moss_ttsd_q4_k_codec_f16": 10195508192,
-    "moss_ttsd_q8_0_codec_f16": 13041314784,
-    "moss_voicegen_bf16_codec_f16_decode": 6022982624,
-    "music_flamingo_2601_q8_0": 9312778080,
-    "nemotron_asr_f16": 1277716512,
-    "nemotron_asr_q8_0": 930625888,
-    "nemotron_asr_safetensors": 2552818890,
-    "nemotron_transcribe_iq4_nl": 22040799808,
-    "nemotron_transcribe_q2_k": 15616436864,
-    "nemotron_transcribe_q3_k": 18964671104,
-    "nemotron_transcribe_q4_k": 23343131264,
-    "neutts_2e_orig": 3016181288,
-    "niagara_19m_f32": 255372352,
-    "niagara_38m_f32": 427067840,
-    "omnivoice_bf16": 1639556288,
-    "omnivoice_f16": 1639556448,
-    "omnivoice_q8_0": 1350296096,
-    "omnivoice_safetensors": 3267439234,
-    "oruk_fourier_2b_safetensors": 4088462971,
-    "orukeet_f16": 1255558720,
-    "orukeet_q8_0": 915908144,
-    "outetts_1_0_1b_q8_0": 3029895456,
-    "owsm_ctc_v4_1b_f32": 4046590976,
-    "owsm_ctc_v4_1b_q8_0": 1296685184,
-    "owsm_v4_base_102m_f32": 331785024,
-    "owsm_v4_base_102m_q8_0": 118204672,
-    "owsm_v4_medium_1b_f32": 3884745440,
-    "owsm_v4_medium_1b_q4_k": 720126816,
-    "owsm_v4_medium_1b_q8_0": 1160963936,
-    "owsm_v4_small_370m_f32": 1325740192,
-    "owsm_v4_small_370m_q4_k": 296337664,
-    "owsm_v4_small_370m_q8_0": 432323584,
-    "parakeet_tdt_f16": 1255386048,
-    "parakeet_tdt_q8_0": 915735472,
-    "phonon2_asr_f16": 1301737856,
-    "phonon2_asr_q8_0": 1183640960,
-    "piper_lessac_medium_orig": 62662016,
-    "plapre_3_bf16": 1145069888,
-    "plapre_3_f32": 2284552288,
-    "pocket_tts_english_bf16": 225301752,
-    "pocket_tts_english_q8_0": 134062392,
-    "pocket_tts_french_bf16": 225600920,
-    "pocket_tts_french_q8_0": 134361560,
-    "pocket_tts_german_bf16": 219107808,
-    "pocket_tts_german_q8_0": 127868448,
-    "pocket_tts_greek_bf16": 228318168,
-    "pocket_tts_greek_q8_0": 137078840,
-    "pocket_tts_italian_bf16": 219108064,
-    "pocket_tts_italian_q8_0": 127868704,
-    "pocket_tts_portuguese_bf16": 219108992,
-    "pocket_tts_portuguese_q8_0": 127869632,
-    "pocket_tts_small_english_18m_f32": 115973528,
-    "pocket_tts_small_english_18m_refl_f32": 115973528,
-    "pocket_tts_small_english_2m_f32": 47314984,
-    "pocket_tts_small_english_2m_refl_f32": 47314984,
-    "pocket_tts_small_english_7m_f32": 67606928,
-    "pocket_tts_small_english_7m_refl_f32": 67606928,
-    "pocket_tts_spanish_bf16": 219108864,
-    "pocket_tts_spanish_q8_0": 127869504,
-    "qwen3_asr_0_6b_f16": 1880649568,
-    "qwen3_asr_0_6b_q8_0": 1151279968,
-    "qwen3_asr_0_6b_safetensors": 1876110856,
-    "qwen3_asr_1_7b_f16": 4087660800,
-    "qwen3_asr_1_7b_q8_0": 2473017600,
-    "qwen3_asr_1_7b_safetensors": 4087626782,
-    "qwen3_tts_0_6b_base_bf16": 2516161088,
-    "qwen3_tts_0_6b_base_q8_0": 1991217728,
-    "qwen3_tts_0_6b_base_safetensors": 2511651783,
-    "qwen3_tts_0_6b_customvoice_bf16": 2157329440,
-    "qwen3_tts_0_6b_customvoice_q8_0": 1710439392,
-    "qwen3_tts_0_6b_customvoice_safetensors": 2498383173,
-    "qwen3_tts_1_7b_base_bf16": 4203169600,
-    "qwen3_tts_1_7b_base_orig": 4544284416,
-    "qwen3_tts_1_7b_base_q8_0": 2695186240,
-    "qwen3_tts_1_7b_base_safetensors": 4544169927,
-    "qwen3_tts_1_7b_customvoice_bf16": 4179155488,
-    "qwen3_tts_1_7b_customvoice_q8_0": 2817055200,
-    "qwen3_tts_1_7b_voicedesign_bf16": 4179100352,
-    "qwen3_tts_1_7b_voicedesign_q8_0": 2817000064,
-    "qwencleo_asr_f16": 4092119456,
-    "qwencleo_asr_q8_0": 2477476256,
-    "qwencleo_asr_safetensors": 4092089695,
-    "samsone_134m_bf16": 271918656,
-    "samsone_134m_q8_0": 165231936,
-    "samsone_356m_bf16": 716459104,
-    "samsone_356m_q8_0": 413701984,
-    "samsone_99m_bf16": 201102560,
-    "samsone_99m_q8_0": 127593440,
-    "sanotts_amy_orig": 5840484,
-    "sanotts_cs_orig": 6299079,
-    "sanotts_de_orig": 6288110,
-    "sanotts_es_orig": 6278510,
-    "sanotts_fr_orig": 6288136,
-    "sanotts_heart_nano_orig": 1197865,
-    "sanotts_heart_orig": 9110089,
-    "sanotts_hfc_orig": 7360930,
-    "sanotts_hi_orig": 6026880,
-    "sanotts_id_orig": 6272061,
-    "sanotts_it_orig": 6288814,
-    "sanotts_kristin_orig": 5609996,
-    "sanotts_ne_orig": 5927394,
-    "sanotts_pt_orig": 6288229,
-    "sanotts_ro_orig": 6287496,
-    "sanotts_ru_orig": 6293857,
-    "sanotts_tr_orig": 6275976,
-    "sanotts_vi_orig": 6285413,
-    "seed_vc_mlx_f16": 3629186752,
-    "seed_vc_mlx_orig": 7003312128,
-    "seed_vc_mlx_q8_0": 3120809440,
-    "seed_vc_mlx_safetensors": 6998583571,
-    "sensevoice_small_q8": 254211200,
-    "soprano_1_1_80m_bf16": 221809792,
-    "soprano_1_1_80m_q8_0": 123162336,
-    "sopro_v2_turbo_f16": 317653216,
-    "sopro_v2_turbo_safetensors": 634337562,
-    "supertonic_3_f16": 312785732,
-    "supertonic_3_orig": 454076228,
-    "supertonic_3_q8_0": 454076228,
-    "supertonic_3_safetensors": 400195119,
-    "tiny_voca_orig": 23568000,
-    "tone_color_vc_f16": 65644736,
-    "tone_color_vc_f32": 131036736,
-    "underdog_bark3_standard_f16": 1301642208,
-    "vevo2_f16": 5021117120,
-    "vevo2_orig": 7449620480,
-    "vevo2_q8_0": 3242129792,
-    "vibeasr_bitnet_i2_s": 1702986968,
-    "vibevoice_1_5b_bf16": 5420026434,
-    "vibevoice_1_5b_q8_0": 3224706114,
-    "vibevoice_7b_q8_0": 10581659618,
-    "vibevoice_asr_f16": 17361094560,
-    "vibevoice_asr_q8_0": 9858648480,
-    "vibevoice_asr_streaming_1_5b_bf16": 5644319488,
-    "vibevoice_asr_streaming_1_5b_q4_k": 2117525248,
-    "vibevoice_asr_streaming_1_5b_q8_0": 3343199488,
-    "vibevoice_asr_streaming_7b_bf16": 17360678976,
-    "vibevoice_asr_streaming_7b_q4_k": 5859083328,
-    "vibevoice_asr_streaming_7b_q8_0": 9858232896,
-    "vieneu_v3_turbo_bf16": 292035113,
-    "vieneu_v3_turbo_q8_0": 187928073,
-    "vietneu_tts_v3_turbo_q8_0": 170482368,
-    "vocos_mel_24khz": 54351520,
-    "voicetut_tts_f16": 1639524576,
-    "voicetut_tts_q8_0": 1350264224,
-    "voxcpm1_0_5b_q8_0": 847888768,
-    "voxcpm2_bf16": 4772295296,
-    "voxcpm2_orig": 4960723200,
-    "voxcpm2_q8_0": 2955007488,
-    "voxcpm2_safetensors": 4583766759,
-    "voxcpm2_vocalrender_pro": 9544158368,
-    "voxmel_tts_06b_f16": 1446350400,
-    "voxmel_tts_06b_q8_0": 1039806112,
-    "voxtral_4b_tts_2603_bf16": 8030847808,
-    "voxtral_4b_tts_2603_q8_0": 4722918208,
-    "voxtral_realtime_bf16": 8874407424,
-    "voxtral_realtime_q4_k": 3097667072,
-    "voxtral_realtime_q8_0": 5104571904,
-    "whistle_asr_f32": 220833184,
-    "xtts_v2_gguf": 1753297824,
-    "xtts_v2_gguf_q4_k_m": 366640384,
-    "xtts_v2_gguf_q8_0": 568061664,
-    "zipvoice_distill_gguf": 552696704,
-    "zipvoice_distill_q8_0": 158356128,
-    "zonos2_q8_0": 8820242624,
-    "zonos3_mini_ptq": 1160861792,
-    "zonos3_mini_ptq_raw_reference": 6744208160
+  "checked_at": "2026-12-23",
+  "file_sizes": {
+    "Audio8/Audio8-ASR-0.1B": {
+      "main": {
+        "config.json": 6163,
+        "generation_config.json": 147,
+        "merges.txt": 1671853,
+        "model.safetensors": 648031000,
+        "preprocessor_config.json": 434,
+        "tokenizer.json": 11419524,
+        "tokenizer_config.json": 2234,
+        "vocab.json": 2776833
+      }
+    },
+    "Etherll/Fluid-Speech-Pro-GGUF": {
+      "main": {
+        "fluid-speech-pro-clean-q8_0.gguf": 918042960,
+        "fluid-speech-pro-f16.gguf": 1259618624,
+        "fluid-speech-pro-q8_0.gguf": 918042928
+      }
+    },
+    "FunAudioLLM/Fun-ASR-Nano-2512-GGUF": {
+      "ce72677f84900f0dc57f498ace253bfb3c9155b6": {
+        "fun-asr-nano-2512-f16.gguf": 1675708832,
+        "fun-asr-nano-2512-q8_0.gguf": 1045334432
+      }
+    },
+    "FunAudioLLM/Fun-ASR-Nano-2512-hf": {
+      "854d88f94205cd17d2afdb24332130d86fbe654a": {
+        "chat_template.jinja": 536,
+        "config.json": 2327,
+        "generation_config.json": 210,
+        "model.safetensors": 1659778184,
+        "processor_config.json": 482,
+        "tokenizer.json": 11422650,
+        "tokenizer_config.json": 737
+      }
+    },
+    "FunAudioLLM/SenseVoiceSmall-GGUF-audiocpp": {
+      "5c3fcfe748a8714216bc135476d5863084fddb72": {
+        "sensevoice-small-q8-audiocpp-v1.gguf": 254211200
+      }
+    },
+    "JRufer/Reverb-TTS-GGUF": {
+      "main": {
+        "reverb-tts-f16.gguf": 999722176,
+        "reverb-tts-q8_0.gguf": 875481472
+      }
+    },
+    "Jmica/Drama-3-GGUF": {
+      "main": {
+        "drama-3-backbone-4bit-experts-Q4_K_S.gguf": 23371670016,
+        "drama-3-backbone-8bit-experts-Q2_K.gguf": 17053647360,
+        "drama-3-backbone-8bit-experts-Q3_K_S.gguf": 20325204480,
+        "drama-3-backbone-8bit-experts-Q4_K_S.gguf": 24603394560
+      }
+    },
+    "Jmica/Fish-Realtime1-Mini-Thinker-GGUF-audiocpp": {
+      "fcc70a8b1c21afdcd8c33b59fc40ed4428602a7d": {
+        "Fish-Realtime1-Mini-Thinker-Q8_0-experts-Q3_K.gguf": 18282043616,
+        "Fish-Realtime1-Mini-Thinker-Q8_0-experts-Q4_K.gguf": 22560233696,
+        "Fish-Realtime1-Mini-Thinker-Q8_0.gguf": 38666361056
+      }
+    },
+    "Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF": {
+      "304032f14e1e9e4042f5491d2d0194c044710bb7": {
+        "mmproj-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-Encoder-F16.gguf": 1670410080,
+        "nemotron-transcribe-30b-a4b-experts-IQ4_NL.gguf": 20370389728,
+        "nemotron-transcribe-30b-a4b-experts-Q2_K.gguf": 13946026784,
+        "nemotron-transcribe-30b-a4b-experts-Q3_K_S.gguf": 17294261024,
+        "nemotron-transcribe-30b-a4b-experts-Q4_K_S.gguf": 21672721184
+      }
+    },
+    "LiquidAI/LFM2.5-Audio-1.5B-GGUF": {
+      "7d525f883a077e20afb782f2ff618edcae0e39e4": {
+        "LFM2.5-Audio-1.5B-F16.gguf": 2343325920,
+        "LFM2.5-Audio-1.5B-Q4_0.gguf": 695750880,
+        "LFM2.5-Audio-1.5B-Q8_0.gguf": 1246253280,
+        "mmproj-LFM2.5-Audio-1.5B-F16.gguf": 458806624,
+        "mmproj-LFM2.5-Audio-1.5B-Q4_0.gguf": 219511136,
+        "mmproj-LFM2.5-Audio-1.5B-Q8_0.gguf": 293443936,
+        "tokenizer-LFM2.5-Audio-1.5B-F16.gguf": 142699392,
+        "tokenizer-LFM2.5-Audio-1.5B-Q4_0.gguf": 50546112,
+        "tokenizer-LFM2.5-Audio-1.5B-Q8_0.gguf": 76957632,
+        "vocoder-LFM2.5-Audio-1.5B-F16.gguf": 387159232,
+        "vocoder-LFM2.5-Audio-1.5B-Q4_0.gguf": 108986560,
+        "vocoder-LFM2.5-Audio-1.5B-Q8_0.gguf": 205742272
+      }
+    },
+    "LiquidAI/LFM2.5-Audio-1.5B-JP-GGUF": {
+      "64b96718b341dbd5650f9e85627cecdcbd4ac61b": {
+        "LFM2.5-Audio-1.5B-JP-F16.gguf": 2343325888,
+        "LFM2.5-Audio-1.5B-JP-F32.gguf": 4683747520,
+        "LFM2.5-Audio-1.5B-JP-Q4_0.gguf": 695750848,
+        "LFM2.5-Audio-1.5B-JP-Q8_0.gguf": 1246253248,
+        "mmproj-LFM2.5-Audio-1.5B-JP-F16.gguf": 432067840,
+        "mmproj-LFM2.5-Audio-1.5B-JP-F32.gguf": 727799040,
+        "mmproj-LFM2.5-Audio-1.5B-JP-Q4_0.gguf": 219511040,
+        "mmproj-LFM2.5-Audio-1.5B-JP-Q8_0.gguf": 293443840,
+        "tokenizer-LFM2.5-Audio-1.5B-JP-F16.gguf": 140325984,
+        "tokenizer-LFM2.5-Audio-1.5B-JP-F32.gguf": 280575072,
+        "tokenizer-LFM2.5-Audio-1.5B-JP-Q4_0.gguf": 48172704,
+        "tokenizer-LFM2.5-Audio-1.5B-JP-Q8_0.gguf": 74584224,
+        "vocoder-LFM2.5-Audio-1.5B-JP-F16.gguf": 387159328,
+        "vocoder-LFM2.5-Audio-1.5B-JP-F32.gguf": 774182176,
+        "vocoder-LFM2.5-Audio-1.5B-JP-Q4_0.gguf": 108986656,
+        "vocoder-LFM2.5-Audio-1.5B-JP-Q8_0.gguf": 205742368
+      }
+    },
+    "LiquidAI/LFM3-Audio-2B-GGUF": {
+      "fcfae9027c00a6f3f872c48a841cfeb77e2b5a1c": {
+        "LFM3-Audio-2B-BF16.gguf": 3466624544,
+        "LFM3-Audio-2B-F16.gguf": 3466624544,
+        "LFM3-Audio-2B-Q4_0.gguf": 1049613856,
+        "LFM3-Audio-2B-Q4_K_M.gguf": 1099626016,
+        "LFM3-Audio-2B-Q8_0.gguf": 1846236704,
+        "mmproj-LFM3-Audio-2B-BF16.gguf": 570846400,
+        "mmproj-LFM3-Audio-2B-F16.gguf": 570846400,
+        "mmproj-LFM3-Audio-2B-Q8_0.gguf": 337862080
+      }
+    },
+    "Nairod785/Confucius4-R2T2-0.6B-GGUF": {
+      "f6a9611f9a59e50ae5909b2997b165d850f9d83b": {
+        "r2t2-0.6b-iq4_xs.gguf": 560789408,
+        "r2t2-0.6b-q6_k.gguf": 680541600
+      }
+    },
+    "Nairod785/Confucius4-R2T2-1.7B-GGUF": {
+      "66d1eb220580db18986630c44c45b934ff05d1e6": {
+        "r2t2-1.7b-q3_k_m.gguf": 1194350400,
+        "r2t2-1.7b-q4_k_m.gguf": 1318213440
+      }
+    },
+    "Nairod785/Confucius4-R2T2-Q4_K_M-GGUF": {
+      "b1ea19256fb77a8d8ab7b091dc75378e15952605": {
+        "r2t2-q4_k_m.gguf": 1186939968
+      }
+    },
+    "OpenBMB/VoxCPM2": {
+      "main": {
+        "config.json": 4336,
+        "model.safetensors": 4580080592,
+        "tokenizer.json": 3676772,
+        "tokenizer_config.json": 5059
+      }
+    },
+    "Qwen/Qwen3-ASR-0.6B": {
+      "main": {
+        "config.json": 6193,
+        "generation_config.json": 142,
+        "model.safetensors": 1876091704,
+        "preprocessor_config.json": 330,
+        "tokenizer_config.json": 12487
+      }
+    },
+    "Qwen/Qwen3-ASR-1.7B-hf": {
+      "main": {
+        "config.json": 2399,
+        "generation_config.json": 165,
+        "model.safetensors": 4076193080,
+        "processor_config.json": 487,
+        "tokenizer.json": 11429653,
+        "tokenizer_config.json": 998
+      }
+    },
+    "Qwen/Qwen3-TTS-12Hz-0.6B-Base": {
+      "main": {
+        "config.json": 4494,
+        "generation_config.json": 245,
+        "model.safetensors": 1829344272,
+        "speech_tokenizer/config.json": 2336,
+        "speech_tokenizer/model.safetensors": 682293092,
+        "tokenizer_config.json": 7344
+      }
+    },
+    "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice": {
+      "main": {
+        "config.json": 4908,
+        "generation_config.json": 245,
+        "merges.txt": 1671839,
+        "model.safetensors": 1811626576,
+        "speech_tokenizer/config.json": 2336,
+        "speech_tokenizer/model.safetensors": 682293092,
+        "tokenizer_config.json": 7344,
+        "vocab.json": 2776833
+      }
+    },
+    "Qwen/Qwen3-TTS-12Hz-1.7B-Base": {
+      "main": {
+        "config.json": 4494,
+        "generation_config.json": 245,
+        "merges.txt": 1671839,
+        "model.safetensors": 3857413744,
+        "speech_tokenizer/config.json": 2336,
+        "speech_tokenizer/model.safetensors": 682293092,
+        "tokenizer_config.json": 7344,
+        "vocab.json": 2776833
+      }
+    },
+    "ResembleAI/chatterbox": {
+      "main": {
+        "Cangjie5_TC.json": 1920163,
+        "conds.pt": 107374,
+        "grapheme_mtl_merged_expanded_v1.json": 69989,
+        "s3gen.safetensors": 1056484620,
+        "t3_cfg.safetensors": 2129653744,
+        "t3_mtl23ls_v2.safetensors": 2143989752,
+        "t3_mtl23ls_v3.safetensors": 2143989928,
+        "tokenizer.json": 25470,
+        "ve.safetensors": 5695784
+      }
+    },
+    "WalkingCat/Soprano-1.1-80M-GGUF": {
+      "main": {
+        "Soprano-1.1-80M-GGUF/soprano-1.1-80m-bf16.gguf": 221809792,
+        "Soprano-1.1-80M-GGUF/soprano-1.1-80m-q8_0.gguf": 123162336
+      }
+    },
+    "Zyphra/ZONOS2-GGUF": {
+      "main": {
+        "dac.gguf": 254172448,
+        "spk-encoder.gguf": 24299552,
+        "zonos2-q8_0.gguf": 8541770624
+      }
+    },
+    "Zyphra/ZONOS3-Mini": {
+      "main": {
+        "gguf/backbone-ptq.gguf": 663150624,
+        "gguf/spk-encoder.gguf": 45385728,
+        "gguf/ssl-teacher.gguf": 1548700000,
+        "gguf/zac-encoder.gguf": 4034646368,
+        "gguf/zac-keep2.gguf": 452325440
+      }
+    },
+    "ampixa/sanoTTS": {
+      "main": {
+        "gguf/amy/amy-f32.gguf": 5837824,
+        "gguf/amy/config.json": 2660,
+        "gguf/config.json": 489,
+        "gguf/cs/config.json": 2727,
+        "gguf/cs/cs-f32.gguf": 6296352,
+        "gguf/de/config.json": 2638,
+        "gguf/de/de-f32.gguf": 6285472,
+        "gguf/es/config.json": 2638,
+        "gguf/es/es-f32.gguf": 6275872,
+        "gguf/fr/config.json": 2664,
+        "gguf/fr/fr-f32.gguf": 6285472,
+        "gguf/heart-nano-f32.gguf": 1197376,
+        "gguf/heart/config.json": 489,
+        "gguf/heart/heart-f32.gguf": 9109600,
+        "gguf/hfc/config.json": 2722,
+        "gguf/hfc/hfc-f32.gguf": 7358208,
+        "gguf/hi/config.json": 2784,
+        "gguf/hi/hi-f32.gguf": 6024096,
+        "gguf/id/config.json": 2749,
+        "gguf/id/id-f32.gguf": 6269312,
+        "gguf/it/config.json": 2702,
+        "gguf/it/it-f32.gguf": 6286112,
+        "gguf/kristin/config.json": 2700,
+        "gguf/kristin/kristin-f32.gguf": 5607296,
+        "gguf/ne/config.json": 2754,
+        "gguf/ne/ne-f32.gguf": 5924640,
+        "gguf/pt/config.json": 2757,
+        "gguf/pt/pt-f32.gguf": 6285472,
+        "gguf/ro/config.json": 2664,
+        "gguf/ro/ro-f32.gguf": 6284832,
+        "gguf/ru/config.json": 2625,
+        "gguf/ru/ru-f32.gguf": 6291232,
+        "gguf/tr/config.json": 2664,
+        "gguf/tr/tr-f32.gguf": 6273312,
+        "gguf/vi/config.json": 2661,
+        "gguf/vi/vi-f32.gguf": 6282752
+      }
+    },
+    "amx-community/GigaEdge-TTS-GGUF": {
+      "77a0cda3c61825fd146e2903a2590476188381ff": {
+        "gigaedge-tts-f16.gguf": 207949472,
+        "gigaedge-tts-f32.gguf": 306263584
+      }
+    },
+    "amx-community/TheWhisper-large-v3-turbo-GGUF": {
+      "bd5bef575f67570f356aa5d6c5b2e599aee2bf60": {
+        "thewhisper-large-v3-turbo-q8_0.gguf": 934114720
+      }
+    },
+    "amx-community/whisper-large-v3-turbo-GGUF": {
+      "f9fa6fb36f38952b8d7fcce6e2272ae7429c78ea": {
+        "whisper-large-v3-turbo-q8_0.gguf": 934337536
+      }
+    },
+    "audio-cpp/AuK-Base-and-Flash-GGUF": {
+      "main": {
+        "auk-base-f16.gguf": 3061149120,
+        "auk-base-f32.gguf": 6122226368,
+        "auk-base-q8_0.gguf": 1639358080,
+        "auk-flash-f16.gguf": 3061149120,
+        "auk-flash-f32.gguf": 6122226368,
+        "auk-flash-q8_0.gguf": 1639358080,
+        "auk-vae-f32.gguf": 637364224,
+        "config/auk-base.yaml": 1310,
+        "config/auk-flash.yaml": 1322,
+        "qwen2.5-omni-3b-bf16.gguf": 7447373760,
+        "qwen2.5-omni-3b-q8_0.gguf": 4253964480,
+        "tokenizer/tokenizer.json": 11421870,
+        "tokenizer/tokenizer_config.json": 6469
+      }
+    },
+    "audio-cpp/Audio-Flamingo-GGUF": {
+      "main": {
+        "audio-flamingo-3-bf16.gguf": 16550564800,
+        "audio-flamingo-3-q4_k.gguf": 5459592448,
+        "audio-flamingo-3-q8_0.gguf": 9317321984,
+        "audio-flamingo-next-bf16.gguf": 16546111968,
+        "audio-flamingo-next-q4_k.gguf": 5455139584,
+        "audio-flamingo-next-q8_0.gguf": 9312869120,
+        "music-flamingo-2601-q8_0.gguf": 9312778080
+      }
+    },
+    "audio-cpp/Audio8-TTS-Realistic-0.6b-GGUF": {
+      "main": {
+        "audio8-tts-realistic-0.6b-bf16.gguf": 1890480128,
+        "audio8-tts-realistic-0.6b-q8_0.gguf": 1429460800
+      }
+    },
+    "audio-cpp/Index-Echo-S2TT-GGUF": {
+      "main": {
+        "index-echo-s2tt-2b-orig.gguf": 5106065312,
+        "index-echo-s2tt-2b-q4_k.gguf": 2292544096,
+        "index-echo-s2tt-2b-q8_0.gguf": 3191468640,
+        "index-echo-s2tt-9b-orig.gguf": 19272908512,
+        "index-echo-s2tt-9b-q8_0.gguf": 11205586016
+      }
+    },
+    "audio-cpp/LongCat-AudioDiT2-GGUF": {
+      "main": {
+        "longcat-audiodit2-nar-3.5b-dmdr-f16.gguf": 8104133952,
+        "longcat-audiodit2-nar-3.5b-dmdr-q8_0.gguf": 4757110720
+      }
+    },
+    "audio-cpp/Ming-3.0-Audio-Tiny-GGUF": {
+      "main": {
+        "ming-3.0-audio-tiny-bf16.gguf": 20177585376,
+        "ming-3.0-audio-tiny-q4_k.gguf": 9966699744,
+        "ming-3.0-audio-tiny-q8_0.gguf": 13665928416
+      }
+    },
+    "audio-cpp/Ming-3.0-TTS-0.5B-GGUF": {
+      "main": {
+        "ming-3.0-tts-0.5b-bf16.gguf": 2998284288,
+        "ming-3.0-tts-0.5b-q8_0.gguf": 1742280896
+      }
+    },
+    "audio-cpp/VibeVoice-7B-GGUF": {
+      "main": {
+        "vibevoice-7b-q8_0.gguf": 10581659618
+      }
+    },
+    "audio-cpp/VibeVoice-ASR-Streaming-7B-GGUF": {
+      "main": {
+        "vibevoice-asr-streaming-7b-bf16.gguf": 17360678976,
+        "vibevoice-asr-streaming-7b-q4_k.gguf": 5859083328,
+        "vibevoice-asr-streaming-7b-q8_0.gguf": 9858232896
+      }
+    },
+    "audio-cpp/audio.cpp-gguf": {
+      "main": {
+        "Breeze-TTS-2-GGUF/breeze-tts-2-bf16.gguf": 7342918784,
+        "Breeze-TTS-2-GGUF/breeze-tts-2-q4_0.gguf": 3794800192,
+        "Breeze-TTS-2-GGUF/breeze-tts-2-q8_0.gguf": 5079670336,
+        "Canary-180M-Flash-GGUF/canary-180m-flash-f32.gguf": 757871968,
+        "Canary-180M-Flash-GGUF/canary-180m-flash-q8_0.gguf": 249496928,
+        "Chatterbox-GGUF/chatterbox-f16.gguf": 3744365922,
+        "Chatterbox-GGUF/chatterbox-q8_0.gguf": 2088399204,
+        "Chatterbox-Turbo-GGUF/chatterbox-turbo-q8_0.gguf": 699102368,
+        "Citrinet-ASR-GGUF/citrinet-asr-q8_0.gguf": 40575520,
+        "Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-bf16.gguf": 4341053024,
+        "Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-nano-bf16.gguf": 942771360,
+        "Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-nano-q8_0.gguf": 544394400,
+        "Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-q8_0.gguf": 2365879904,
+        "Cohere-Transcribe-GGUF/cohere-transcribe-03-2026-bf16.gguf": 4134853376,
+        "Cohere-Transcribe-GGUF/cohere-transcribe-03-2026-q4_0.gguf": 1534335744,
+        "Cohere-Transcribe-GGUF/cohere-transcribe-03-2026-q8_0.gguf": 2438863616,
+        "Confucius4-TTS-GGUF/confucius4-tts-orig.gguf": 8192757760,
+        "CosyVoice3-GGUF/cosyvoice3-f32.gguf": 6995036864,
+        "CosyVoice3-GGUF/cosyvoice3-q8_0.gguf": 2257658336,
+        "CrisperWhisper2.0-GGUF/crisperwhisper-2-large-bf16.gguf": 3092563712,
+        "CrisperWhisper2.0-GGUF/crisperwhisper-2-large-q4_k.gguf": 982302624,
+        "CrisperWhisper2.0-GGUF/crisperwhisper-2-large-q8_0.gguf": 1716306528,
+        "DotTTS-Edit-GGUF/dots-tts-edit-bf16.gguf": 4788786240,
+        "DotTTS-Edit-GGUF/dots-tts-edit-q8_0.gguf": 2962805408,
+        "DotTTS-MF-GGUF/dots-tts-mf-bf16.gguf": 4791358304,
+        "DotTTS-MF-GGUF/dots-tts-mf-q8_0.gguf": 2965377472,
+        "DotTTS-SOAR-GGUF/dots-tts-soar-bf16.gguf": 4788732064,
+        "DotTTS-SOAR-GGUF/dots-tts-soar-q8_0.gguf": 2962751232,
+        "DramaBox-GGUF/dramabox-q8_0.gguf": 18942803808,
+        "FireRedAudio-GGUF/firered-audio-orig.gguf": 25023730464,
+        "FireRedAudio-GGUF/firered-audio-q8_0.gguf": 13974619296,
+        "FireRedTTS3-Base-GGUF/fireredtts3-base-orig.gguf": 12301254464,
+        "FireRedTTS3-Base-GGUF/fireredtts3-base-q8_0.gguf": 4180336192,
+        "FireRedTTS3-Instruct-GGUF/fireredtts3-instruct-orig.gguf": 12264722272,
+        "FireRedTTS3-Instruct-GGUF/fireredtts3-instruct-q8_0.gguf": 4149194336,
+        "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-bf16.gguf": 10229282400,
+        "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-q8_0.gguf": 6317915552,
+        "GigaAM-ASR-GGUF/gigaam-multilingual-ctc-f16.gguf": 442339680,
+        "GigaAM-ASR-GGUF/gigaam-multilingual-ctc-f32.gguf": 883071840,
+        "GigaAM-ASR-GGUF/gigaam-multilingual-large-ctc-f16.gguf": 1172282848,
+        "GigaAM-ASR-GGUF/gigaam-multilingual-large-ctc-f32.gguf": 2341443040,
+        "GigaAM-ASR-GGUF/gigaam-multilingual-v2-rnnt-f16.gguf": 1579188032,
+        "GigaAM-ASR-GGUF/gigaam-multilingual-v2-rnnt-q8_0.gguf": 867834368,
+        "GigaAM-ASR-GGUF/gigaam-v3-ctc-f16.gguf": 441594240,
+        "GigaAM-ASR-GGUF/gigaam-v3-e2e-ctc-f16.gguf": 442520704,
+        "GigaAM-ASR-GGUF/gigaam-v3-e2e-rnnt-f16.gguf": 449056064,
+        "GigaAM-ASR-GGUF/gigaam-v3-rnnt-f16.gguf": 446260224,
+        "Gradium-Phonon-GGUF/40m-ar/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-ar/README.md": 2178,
+        "Gradium-Phonon-GGUF/40m-ar/UPSTREAM.md": 9895,
+        "Gradium-Phonon-GGUF/40m-ar/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-ar/phonon-40m-ar-q8_0.gguf": 95286848,
+        "Gradium-Phonon-GGUF/40m-fi/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-fi/README.md": 2144,
+        "Gradium-Phonon-GGUF/40m-fi/UPSTREAM.md": 9845,
+        "Gradium-Phonon-GGUF/40m-fi/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-fi/phonon-40m-fi-q8_0.gguf": 95280224,
+        "Gradium-Phonon-GGUF/40m-fr/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-fr/README.md": 2153,
+        "Gradium-Phonon-GGUF/40m-fr/UPSTREAM.md": 12124,
+        "Gradium-Phonon-GGUF/40m-fr/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-fr/phonon-40m-fr-q8_0.gguf": 95278976,
+        "Gradium-Phonon-GGUF/40m-hi/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-hi/README.md": 2215,
+        "Gradium-Phonon-GGUF/40m-hi/UPSTREAM.md": 9988,
+        "Gradium-Phonon-GGUF/40m-hi/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-hi/phonon-40m-hi-q8_0.gguf": 95296640,
+        "Gradium-Phonon-GGUF/40m-it/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-it/README.md": 2151,
+        "Gradium-Phonon-GGUF/40m-it/UPSTREAM.md": 9832,
+        "Gradium-Phonon-GGUF/40m-it/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-it/phonon-40m-it-q8_0.gguf": 95279456,
+        "Gradium-Phonon-GGUF/40m-ja/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-ja/README.md": 2171,
+        "Gradium-Phonon-GGUF/40m-ja/UPSTREAM.md": 10068,
+        "Gradium-Phonon-GGUF/40m-ja/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-ja/phonon-40m-ja-q8_0.gguf": 95274656,
+        "Gradium-Phonon-GGUF/40m-ko/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-ko/README.md": 2167,
+        "Gradium-Phonon-GGUF/40m-ko/UPSTREAM.md": 9894,
+        "Gradium-Phonon-GGUF/40m-ko/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-ko/phonon-40m-ko-q8_0.gguf": 95277472,
+        "Gradium-Phonon-GGUF/40m-multilingual/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-multilingual/README.md": 2256,
+        "Gradium-Phonon-GGUF/40m-multilingual/UPSTREAM.md": 10785,
+        "Gradium-Phonon-GGUF/40m-multilingual/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-multilingual/phonon-40m-multilingual-q8_0.gguf": 95272800,
+        "Gradium-Phonon-GGUF/40m-nl/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-nl/README.md": 2147,
+        "Gradium-Phonon-GGUF/40m-nl/UPSTREAM.md": 9830,
+        "Gradium-Phonon-GGUF/40m-nl/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-nl/phonon-40m-nl-q8_0.gguf": 95278688,
+        "Gradium-Phonon-GGUF/40m-no/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-no/README.md": 2150,
+        "Gradium-Phonon-GGUF/40m-no/UPSTREAM.md": 9843,
+        "Gradium-Phonon-GGUF/40m-no/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-no/phonon-40m-no-q8_0.gguf": 95279072,
+        "Gradium-Phonon-GGUF/40m-pl/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-pl/README.md": 2147,
+        "Gradium-Phonon-GGUF/40m-pl/UPSTREAM.md": 9859,
+        "Gradium-Phonon-GGUF/40m-pl/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-pl/phonon-40m-pl-q8_0.gguf": 95280064,
+        "Gradium-Phonon-GGUF/40m-sv/LICENSE": 19347,
+        "Gradium-Phonon-GGUF/40m-sv/README.md": 2149,
+        "Gradium-Phonon-GGUF/40m-sv/UPSTREAM.md": 9834,
+        "Gradium-Phonon-GGUF/40m-sv/default-voice.safetensors": 256136,
+        "Gradium-Phonon-GGUF/40m-sv/phonon-40m-sv-q8_0.gguf": 95279232,
+        "Granite-Speech-5.0-2B-GGUF/granite-speech-5.0-2b-q8_0.gguf": 3296803168,
+        "Granite-Speech-5.0-470M-TurboCTC-GGUF/granite-speech-5.0-470m-turboctc-q8_0.gguf": 504717376,
+        "Haas-ja-v1.0-GGUF/haas-ja-v1.0-f16.gguf": 1232193568,
+        "Haas-ja-v1.0-GGUF/haas-ja-v1.0-q8_0.gguf": 880730576,
+        "Higgs-Audio-v3-STT-GGUF/higgs-audio-v3-stt-f16.gguf": 5367453248,
+        "Higgs-Audio-v3-STT-GGUF/higgs-audio-v3-stt-q8_0.gguf": 3158310848,
+        "Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-bf16.gguf": 8501592736,
+        "Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-q8_0.gguf": 5095359136,
+        "Hviske-v6-GGUF/hviske-v6-bf16.gguf": 2803839744,
+        "Hviske-v6-GGUF/hviske-v6-q8_0.gguf": 1650365184,
+        "IndexTTS2-GGUF/index-tts2-f16.gguf": 4646905664,
+        "IndexTTS2-GGUF/index-tts2-orig.gguf": 8084559360,
+        "IndexTTS2-GGUF/index-tts2-q8_0.gguf": 3633895968,
+        "IndexTTS2.5-GGUF/index-tts2_5-f16.gguf": 4547359840,
+        "IndexTTS2.5-GGUF/index-tts2_5-orig.gguf": 7885098208,
+        "IndexTTS2.5-GGUF/index-tts2_5-q8_0.gguf": 3502960096,
+        "Inflect-Micro-v2-GGUF/inflect-micro-v2-orig.gguf": 72082592,
+        "Irodori-TTS-500M-v3-GGUF/irodori-tts-500m-v3-f16.gguf": 1254816224,
+        "Irodori-TTS-500M-v3-GGUF/irodori-tts-500m-v3-q8_0.gguf": 1093742688,
+        "Irodori-TTS-600M-v3-VoiceDesign-GGUF/irodori-tts-600m-v3-voicedesign-f16.gguf": 1463790784,
+        "Irodori-TTS-600M-v3-VoiceDesign-GGUF/irodori-tts-600m-v3-voicedesign-q8_0.gguf": 1272143168,
+        "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4-small-f16.gguf": 1762151136,
+        "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4-small-q8_0.gguf": 1368994144,
+        "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-anime-q8_0.gguf": 1112550112,
+        "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-small-mf-f16.gguf": 1768191712,
+        "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-small-mf-q8_0.gguf": 1368276320,
+        "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-f16.gguf": 2595707104,
+        "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-mf-f16.gguf": 2610115136,
+        "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-mf-q8_0.gguf": 1925535552,
+        "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-q8_0.gguf": 1917885920,
+        "KittenTTS-GGUF/kitten-tts-2-mini-f32.gguf": 388796544,
+        "KittenTTS-GGUF/kitten-tts-mini-0.8-orig.gguf": 302167648,
+        "KittenTTS2-GGUF/kitten-tts2-20261021-q4_0.gguf": 2638763488,
+        "KittenTTS2-GGUF/kitten-tts2-20261021-q8_0.gguf": 3343404128,
+        "Kokoro-82M-GGUF/kokoro-82m-bf16.gguf": 211956384,
+        "Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf": 189550976,
+        "Kroko-ASR-GGUF/kroko-en-community-64-l-q8_0.gguf": 167756928,
+        "KugelAudio-0-Open-GGUF/kugelaudio-0-open-bf16.gguf": 17290741122,
+        "KugelAudio-0-Open-GGUF/kugelaudio-0-open-q4_k.gguf": 5732997442,
+        "KugelAudio-0-Open-GGUF/kugelaudio-0-open-q8_0.gguf": 9752398658,
+        "Libra-TTS-GGUF/libra-tts-bf16.gguf": 999421536,
+        "Libra-TTS-GGUF/libra-tts-f16.gguf": 999421536,
+        "Libra-TTS-GGUF/libra-tts-q8_0.gguf": 761771616,
+        "M5-TTS-GGUF/m5-tts-50m-customvoice-f16.gguf": 999955584,
+        "M5-TTS-GGUF/m5-tts-50m-customvoice-q8_0.gguf": 938645536,
+        "M5-TTS-GGUF/m5-tts-50m-voiceclone-f16.gguf": 999954592,
+        "M5-TTS-GGUF/m5-tts-50m-voiceclone-q8_0.gguf": 938615872,
+        "MOSS-TTS-Local-v1.5-GGUF/moss-tts-local-v1.5-bf16.gguf": 13367800768,
+        "MOSS-TTS-Local-v1.5-GGUF/moss-tts-local-v1.5-q8_0.gguf": 7512224256,
+        "MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-bf16.gguf": 332428384,
+        "MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-q8_0.gguf": 193343328,
+        "MOSS-Transcribe-Diarize-GGUF/moss-transcribe-diarize-bf16.gguf": 1833018080,
+        "MOSS-Transcribe-Diarize-GGUF/moss-transcribe-diarize-q4_k.gguf": 758293216,
+        "MOSS-Transcribe-Diarize-GGUF/moss-transcribe-diarize-q8_0.gguf": 1132110560,
+        "MOSS-VoiceGenerator-GGUF/moss_voicegen_bf16_codec_f16_decode.gguf": 6022982624,
+        "MagpieTTS-Multilingual-357M-GGUF/magpie-tts-multilingual-357m-orig.gguf": 1912137280,
+        "MagpieTTS-Multilingual-357M-GGUF/magpie-tts-multilingual-357m-q8_0.gguf": 1562142912,
+        "Maya1-GGUF/maya1-orig.gguf": 6682824288,
+        "Maya1-GGUF/maya1-q8_0.gguf": 4040216160,
+        "MeanVC2-GGUF/meanvc2-120ms-40ms-fp32.gguf": 1629326784,
+        "MeanVC2-GGUF/meanvc2-120ms-40ms-q4_k.gguf": 342368032,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/chat_template.json": 5499,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/merges.txt": 1671839,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/preprocessor_config.json": 390,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/tokenizer.json": 7032403,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/tokenizer_config.json": 11003,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/video_preprocessor_config.json": 385,
+        "MiniMax-H3-Q4-GGUF/FL2VA/processor/vocab.json": 2776833,
+        "MiniMax-H3-Q4-GGUF/audio_vae_folded_f16.gguf": 284562816,
+        "MiniMax-H3-Q4-GGUF/configuration.json": 34,
+        "MiniMax-H3-Q4-GGUF/dit.gguf": 15502530720,
+        "MiniMax-H3-Q4-GGUF/dit_int8.gguf": 17422742976,
+        "MiniMax-H3-Q4-GGUF/text_encoder_q4_k.gguf": 15270376000,
+        "MiniMax-H3-Q4-GGUF/video_vae.gguf": 1374245472,
+        "MioCodec-25Hz-44.1kHz-v2-GGUF/miocodec-25hz-44khz-v2-f16.gguf": 452912544,
+        "MioCodec-25Hz-44.1kHz-v2-GGUF/miocodec-25hz-44khz-v2-orig.gguf": 905709120,
+        "MioCodec-25Hz-44.1kHz-v2-GGUF/miocodec-25hz-44khz-v2-q8_0.gguf": 299068928,
+        "MioTTS-1.7B-GGUF/miotts-1.7b-bf16.gguf": 3518537760,
+        "MioTTS-1.7B-GGUF/miotts-1.7b-orig.gguf": 3518537760,
+        "MioTTS-1.7B-GGUF/miotts-1.7b-q8_0.gguf": 2197332000,
+        "Moonshine-Streaming-GGUF/moonshine-streaming-medium-q8_0.gguf": 315584864,
+        "Moonshine-Streaming-GGUF/moonshine-streaming-small-q8_0.gguf": 300622464,
+        "Moonshine-Streaming-GGUF/moonshine-streaming-tiny-q8_0.gguf": 60409088,
+        "Nemotron-3.5-ASR-Streaming-0.6B-GGUF/nemotron-3.5-asr-streaming-0.6b-f16.gguf": 1277716512,
+        "Nemotron-3.5-ASR-Streaming-0.6B-GGUF/nemotron-3.5-asr-streaming-0.6b-q8_0.gguf": 930625888,
+        "NeuTTS-2E-GGUF/neutts-2e-orig.gguf": 3016181288,
+        "Niagara-ASR-GGUF/niagara-19m-batch.en-f32.gguf": 255372352,
+        "Niagara-ASR-GGUF/niagara-38m-batch.en-f32.gguf": 427067840,
+        "OWSM-CTC-GGUF/owsm-ctc-v4-1b-f32.gguf": 4046590976,
+        "OWSM-CTC-GGUF/owsm-ctc-v4-1b-q8_0.gguf": 1296685184,
+        "OWSM-GGUF/owsm-v4-base-102m-f32.gguf": 331785024,
+        "OWSM-GGUF/owsm-v4-base-102m-q8_0.gguf": 118204672,
+        "OWSM-GGUF/owsm-v4-medium-1b-f32.gguf": 3884745440,
+        "OWSM-GGUF/owsm-v4-medium-1b-q4_k.gguf": 720126816,
+        "OWSM-GGUF/owsm-v4-medium-1b-q8_0.gguf": 1160963936,
+        "OWSM-GGUF/owsm-v4-small-370m-f32.gguf": 1325740192,
+        "OWSM-GGUF/owsm-v4-small-370m-q4_k.gguf": 296337664,
+        "OWSM-GGUF/owsm-v4-small-370m-q8_0.gguf": 432323584,
+        "OmniVoice-GGUF/omnivoice-bf16.gguf": 1639556288,
+        "OmniVoice-GGUF/omnivoice-f16.gguf": 1639556448,
+        "OmniVoice-GGUF/omnivoice-q8_0.gguf": 1350296096,
+        "Orukeet-GGUF/orukeet-f16.gguf": 1255558720,
+        "Orukeet-GGUF/orukeet-q8_0.gguf": 915908144,
+        "Parakeet-TDT-0.6B-v3-GGUF/parakeet-tdt-0.6b-v3-f16.gguf": 1255386048,
+        "Parakeet-TDT-0.6B-v3-GGUF/parakeet-tdt-0.6b-v3-q8_0.gguf": 915735472,
+        "Phonon-2-GGUF/phonon-2-mixed-f16.gguf": 1301737856,
+        "Phonon-2-GGUF/phonon-2-mixed-q8.gguf": 1183640960,
+        "Piper-TTS-GGUF/piper-en-us-lessac-medium-orig.gguf": 62662016,
+        "Plapre-3-GGUF/plapre-3-bf16.gguf": 1145069888,
+        "Plapre-3-GGUF/plapre-3-f32.gguf": 2284552288,
+        "PocketTTS-GGUF/english/embeddings/alba.safetensors": 6194424,
+        "PocketTTS-GGUF/english/pocket-tts-english-bf16.gguf": 219107328,
+        "PocketTTS-GGUF/english/pocket-tts-english-q8_0.gguf": 127867968,
+        "PocketTTS-GGUF/french/embeddings/cosette.safetensors": 6244152,
+        "PocketTTS-GGUF/french/pocket-tts-french-bf16.gguf": 219356768,
+        "PocketTTS-GGUF/french/pocket-tts-french-q8_0.gguf": 128117408,
+        "PocketTTS-GGUF/german/pocket-tts-german-bf16.gguf": 219107808,
+        "PocketTTS-GGUF/german/pocket-tts-german-q8_0.gguf": 127868448,
+        "PocketTTS-GGUF/greek/embeddings/eleni.safetensors": 9192760,
+        "PocketTTS-GGUF/greek/pocket-tts-greek-bf16.gguf": 219125408,
+        "PocketTTS-GGUF/greek/pocket-tts-greek-q8_0.gguf": 127886080,
+        "PocketTTS-GGUF/italian/pocket-tts-italian-bf16.gguf": 219108064,
+        "PocketTTS-GGUF/italian/pocket-tts-italian-q8_0.gguf": 127868704,
+        "PocketTTS-GGUF/portuguese/pocket-tts-portuguese-bf16.gguf": 219108992,
+        "PocketTTS-GGUF/portuguese/pocket-tts-portuguese-q8_0.gguf": 127869632,
+        "PocketTTS-GGUF/spanish/pocket-tts-spanish-bf16.gguf": 219108864,
+        "PocketTTS-GGUF/spanish/pocket-tts-spanish-q8_0.gguf": 127869504,
+        "PocketTTS-Small-GGUF/english-18m-refl/embeddings/alba.safetensors": 4163992,
+        "PocketTTS-Small-GGUF/english-18m-refl/english-18m-refl-f32.gguf": 111809536,
+        "PocketTTS-Small-GGUF/english-18m/embeddings/alba.safetensors": 4163992,
+        "PocketTTS-Small-GGUF/english-18m/english-18m-f32.gguf": 111809536,
+        "PocketTTS-Small-GGUF/english-2m-refl/embeddings/alba.safetensors": 522632,
+        "PocketTTS-Small-GGUF/english-2m-refl/english-2m-refl-f32.gguf": 46792352,
+        "PocketTTS-Small-GGUF/english-2m/embeddings/alba.safetensors": 522632,
+        "PocketTTS-Small-GGUF/english-2m/english-2m-f32.gguf": 46792352,
+        "PocketTTS-Small-GGUF/english-7m-refl/embeddings/alba.safetensors": 1042832,
+        "PocketTTS-Small-GGUF/english-7m-refl/english-7m-refl-f32.gguf": 66564096,
+        "PocketTTS-Small-GGUF/english-7m/embeddings/alba.safetensors": 1042832,
+        "PocketTTS-Small-GGUF/english-7m/english-7m-f32.gguf": 66564096,
+        "Qwen3-ASR-0.6B-GGUF/qwen3-asr-0.6b-f16.gguf": 1880649568,
+        "Qwen3-ASR-0.6B-GGUF/qwen3-asr-0.6b-q8_0.gguf": 1151279968,
+        "Qwen3-ASR-1.7B-GGUF/qwen3-asr-1.7b-f16.gguf": 4087660800,
+        "Qwen3-ASR-1.7B-GGUF/qwen3-asr-1.7b-q8_0.gguf": 2473017600,
+        "Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-bf16.gguf": 2516161088,
+        "Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-q8_0.gguf": 1991217728,
+        "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-bf16.gguf": 4203169600,
+        "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-orig.gguf": 4544284416,
+        "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf": 2695186240,
+        "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-bf16.gguf": 4179155488,
+        "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf": 2817055200,
+        "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf": 4179100352,
+        "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf": 2817000064,
+        "Samsone-GGUF/samsone-134m-bf16.gguf": 271918656,
+        "Samsone-GGUF/samsone-134m-q8_0.gguf": 165231936,
+        "Samsone-GGUF/samsone-356m-bf16.gguf": 716459104,
+        "Samsone-GGUF/samsone-356m-q8_0.gguf": 413701984,
+        "Samsone-GGUF/samsone-99m-bf16.gguf": 201102560,
+        "Samsone-GGUF/samsone-99m-q8_0.gguf": 127593440,
+        "SeedVC-MLX-GGUF/seed-vc-mlx-f16.gguf": 3629186752,
+        "SeedVC-MLX-GGUF/seed-vc-mlx-orig.gguf": 7003312128,
+        "SeedVC-MLX-GGUF/seed-vc-mlx-q8_0.gguf": 3120809440,
+        "Supertonic-3-GGUF/supertonic-3-f16.gguf": 312785732,
+        "Supertonic-3-GGUF/supertonic-3-orig.gguf": 454076228,
+        "Supertonic-3-GGUF/supertonic-3-q8_0.gguf": 193181124,
+        "Tone-Color-VC-GGUF/tone-color-vc-f16.gguf": 65644736,
+        "Tone-Color-VC-GGUF/tone-color-vc-f32.gguf": 131036736,
+        "Underdog-Bark-3.0-GGUF/underdog-bark-3.0-mixed-f16.gguf": 1301642208,
+        "Vevo2-GGUF/vevo2-f16.gguf": 5021117120,
+        "Vevo2-GGUF/vevo2-orig.gguf": 7449620480,
+        "Vevo2-GGUF/vevo2-q8_0.gguf": 3242129792,
+        "VibeVoice-1.5B-GGUF/vibevoice-1.5b-bf16.gguf": 5420026434,
+        "VibeVoice-1.5B-GGUF/vibevoice-1.5b-q8_0.gguf": 3224706114,
+        "VibeVoice-ASR-GGUF/vibevoice-asr-f16.gguf": 17361094560,
+        "VibeVoice-ASR-GGUF/vibevoice-asr-q8_0.gguf": 9858648480,
+        "VoxCPM1-GGUF/voxcpm-0.5b-q8_0-audiovae-f16.gguf": 847888768,
+        "VoxCPM2-GGUF/finetune/vocalrender-pro-orig.gguf": 9544158368,
+        "VoxCPM2-GGUF/voxcpm2-bf16.gguf": 4772295296,
+        "VoxCPM2-GGUF/voxcpm2-orig.gguf": 4960723200,
+        "VoxCPM2-GGUF/voxcpm2-q8_0.gguf": 2955007488,
+        "VoxMel-TTS-GGUF/voxmel-tts-0.6b-f16.gguf": 1446350400,
+        "VoxMel-TTS-GGUF/voxmel-tts-0.6b-q8_0.gguf": 1039806112,
+        "Voxtral-4B-TTS-2603-GGUF/voxtral-4b-tts-2603-bf16.gguf": 8030847808,
+        "Voxtral-4B-TTS-2603-GGUF/voxtral-4b-tts-2603-q8_0.gguf": 4722918208,
+        "Voxtral-Mini-4B-Realtime-2602-GGUF/voxtral-mini-4b-realtime-2602-bf16.gguf": 8874407424,
+        "Voxtral-Mini-4B-Realtime-2602-GGUF/voxtral-mini-4b-realtime-2602-q4_k.gguf": 3097667072,
+        "Voxtral-Mini-4B-Realtime-2602-GGUF/voxtral-mini-4b-realtime-2602-q8_0.gguf": 5104571904,
+        "Whistle-GGUF/whistle-f32.gguf": 220833184,
+        "kale-tts-1-GGUF/kale-tts-1-nano-f32.gguf": 39357540,
+        "kale-tts-1-GGUF/kale-tts-1-tiny-f32.gguf": 194146596
+      }
+    },
+    "christopherthompson81/MOSS-TTS-v1.5-GGUF": {
+      "main": {
+        "moss_tts_v15_bf16_codec_f16.gguf": 20545374656,
+        "moss_tts_v15_q4_k_codec_f16.gguf": 9258125760,
+        "moss_tts_v15_q8_0_codec_f16.gguf": 13184125376
+      }
+    },
+    "christopherthompson81/MOSS-TTSD-GGUF": {
+      "main": {
+        "moss_ttsd_bf16_codec_f16.gguf": 20276612064,
+        "moss_ttsd_q4_k_codec_f16.gguf": 10195508192,
+        "moss_ttsd_q8_0_codec_f16.gguf": 13041314784
+      }
+    },
+    "christopherthompson81/VibeVoice-ASR-Streaming-1.5B-GGUF": {
+      "main": {
+        "vibevoice-asr-streaming-1.5b-bf16.gguf": 5644319488,
+        "vibevoice-asr-streaming-1.5b-q4_k.gguf": 2117525248,
+        "vibevoice-asr-streaming-1.5b-q8_0.gguf": 3343199488
+      }
+    },
+    "danish-foundation-models/edda-v0.2-large": {
+      "796bf033ce51d03bfe793844fa3412e72997b826": {
+        "config.json": 1225,
+        "generation_config.json": 3893,
+        "merges.txt": 493869,
+        "model.safetensors": 3087130976,
+        "tokenizer.json": 2480617,
+        "tokenizer_config.json": 282843,
+        "vocab.json": 1036558
+      }
+    },
+    "davidxifeng/Confucius4-R2T2-gguf": {
+      "main": {
+        "r2t2-f16.gguf": 4092155264,
+        "r2t2-q8_0.gguf": 2477512064
+      }
+    },
+    "davidxifeng/zipvoice-gguf": {
+      "main": {
+        "zipvoice-distill-orig.gguf": 552696704,
+        "zipvoice-distill-q8_0.gguf": 158356128
+      }
+    },
+    "dignome/Echo-TTS": {
+      "919681c9906c88963352d5f96e0f732ddd3989ce": {
+        "echo-tts-f16.gguf": 5546617696,
+        "echo-tts-q8_0.gguf": 3028207456
+      }
+    },
+    "dignome/kitten_tts2": {
+      "main": {
+        "LICENSE": 12478,
+        "NOTICE": 2255,
+        "SHA256SUMS": 1232,
+        "kitten-tts2-bf16-multilingual.gguf": 4603407040,
+        "kitten-tts2-q4-multilingual.gguf": 2273735456,
+        "kitten-tts2-q8-v2-multilingual.gguf": 3282201248,
+        "native/LICENSE": 1067,
+        "speaker/LICENSE": 1061
+      }
+    },
+    "estebanstifli/Chotu-TTS-v0.3-GGUF": {
+      "4bac501eaae9134ea196d81b868121ca2e665a93": {
+        "chotu-tts-v0.3-f32.gguf": 3691648
+      }
+    },
+    "estebanstifli/audio.cpp-gguf": {
+      "main": {
+        "Qwen3-TTS-12Hz-0.6B-CustomVoice-GGUF/qwen3-tts-12hz-0.6b-customvoice-bf16.gguf": 2157329440,
+        "Qwen3-TTS-12Hz-0.6B-CustomVoice-GGUF/qwen3-tts-12hz-0.6b-customvoice-q8_0.gguf": 1710439392
+      }
+    },
+    "gradium/phonon-31m-en": {
+      "52433c46975bfa13144c56204c9f4ee1c5b148aa": {
+        "config.json": 2851,
+        "default-voice.safetensors": 256136,
+        "model.safetensors": 102823920,
+        "tokenizer.model": 65045
+      }
+    },
+    "gradium/phonon-31m-en-audiocpp": {
+      "main": {
+        "default-voice.safetensors": 256136,
+        "phonon-31m-en-q8_0.gguf": 85204768
+      }
+    },
+    "ibm-granite/granite-speech-5.0-2b": {
+      "ec49ca6b1a5e7e9176127e09cb303ab78cbacdf7": {
+        "chat_template.jinja": 193,
+        "config.json": 2281,
+        "generation_config.json": 147,
+        "model.safetensors": 4626528224,
+        "preprocessor_config.json": 336,
+        "processor_config.json": 80,
+        "special_tokens_map.json": 579,
+        "tokenizer.json": 7153607,
+        "tokenizer_config.json": 17948
+      }
+    },
+    "ibm-granite/granite-speech-5.0-470m-turboctc": {
+      "main": {
+        "config.json": 921,
+        "model.safetensors": 946311576,
+        "tokenizer.json": 1699784
+      }
+    },
+    "js-byte/Audio8-TTS-Preview-0.6b-GGUF": {
+      "main": {
+        "audio8-tts-preview-0.6b-q8_0.gguf": 1429545312
+      }
+    },
+    "k2-fsa/OmniVoice": {
+      "main": {
+        "audio_tokenizer/config.json": 2531,
+        "audio_tokenizer/model.safetensors": 805665628,
+        "audio_tokenizer/preprocessor_config.json": 206,
+        "config.json": 2238,
+        "model.safetensors": 2450344112,
+        "tokenizer.json": 11423986,
+        "tokenizer_config.json": 533
+      }
+    },
+    "kyutai/pocket-tts": {
+      "main": {
+        "languages/english/embeddings/alba.safetensors": 6244152,
+        "languages/english/embeddings/anna.safetensors": 7620408,
+        "languages/english/embeddings/azelma.safetensors": 7178040,
+        "languages/english/embeddings/bill_boerst.safetensors": 6539064,
+        "languages/english/embeddings/caro_davy.safetensors": 5064504,
+        "languages/english/embeddings/charles.safetensors": 6195000,
+        "languages/english/embeddings/cosette.safetensors": 6244152,
+        "languages/english/embeddings/eponine.safetensors": 6932280,
+        "languages/english/embeddings/estelle.safetensors": 7571256,
+        "languages/english/embeddings/eve.safetensors": 6145848,
+        "languages/english/embeddings/fantine.safetensors": 6440760,
+        "languages/english/embeddings/george.safetensors": 5900088,
+        "languages/english/embeddings/giovanni.safetensors": 4130608,
+        "languages/english/embeddings/jane.safetensors": 7325496,
+        "languages/english/embeddings/javert.safetensors": 6145848,
+        "languages/english/embeddings/jean.safetensors": 6096696,
+        "languages/english/embeddings/juergen.safetensors": 6096696,
+        "languages/english/embeddings/lola.safetensors": 5457720,
+        "languages/english/embeddings/marius.safetensors": 6244152,
+        "languages/english/embeddings/mary.safetensors": 5949240,
+        "languages/english/embeddings/michael.safetensors": 7128888,
+        "languages/english/embeddings/paul.safetensors": 6833976,
+        "languages/english/embeddings/peter_yearsley.safetensors": 3639088,
+        "languages/english/embeddings/rafael.safetensors": 6244152,
+        "languages/english/embeddings/stuart_bell.safetensors": 5064504,
+        "languages/english/embeddings/vera.safetensors": 6686520,
+        "languages/english/model.safetensors": 219029196,
+        "languages/english/tokenizer.model": 59339
+      }
+    },
+    "microsoft/VibeVoice-ASR-BitNet": {
+      "main": {
+        "tokenizer.json": 7028015,
+        "tokenizer_config.json": 1289,
+        "vibeasr-lm-i2_s-embed-q6_k.gguf": 992877600,
+        "vibeasr-vae-encoder-i8_s.gguf": 703080064
+      }
+    },
+    "mirek190/audio.cpp": {
+      "main": {
+        "Audio to text (ASR)/hviske-v5.3_Q8.gguf": 2436359808,
+        "Text to audio (TTS)/GLM-TTS_Q8.gguf": 5143764640,
+        "Text to audio (TTS)/Llama-OuteTTS-1.0-1B_Q8.gguf": 3029895456
+      }
+    },
+    "mlx-community/SeedVC-MLX": {
+      "main": {
+        "astral/bsq2048.json": 1234,
+        "astral/bsq2048.safetensors": 78147900,
+        "astral/bsq32.json": 1124,
+        "astral/bsq32.safetensors": 78123244,
+        "bigvgan/v2_22khz_80band_256x/config.json": 1405,
+        "bigvgan/v2_22khz_80band_256x/model.safetensors": 449018644,
+        "bigvgan/v2_44khz_128band_512x/config.json": 1403,
+        "bigvgan/v2_44khz_128band_512x/model.safetensors": 488831764,
+        "campplus/model.safetensors": 27846328,
+        "hift/config.json": 1007,
+        "hift/model.safetensors": 81806804,
+        "hubert-large-ll60k/config.json": 1600,
+        "hubert-large-ll60k/model.safetensors": 1261803440,
+        "rmvpe/model.safetensors": 181031082,
+        "seed_vc_manifest.json": 317417,
+        "v1/svc.json": 2617,
+        "v1/svc.safetensors": 820762408,
+        "v1/whisper_bigvgan.json": 2391,
+        "v1/whisper_bigvgan.safetensors": 440104976,
+        "v1/xlsr_hift.json": 2163,
+        "v1/xlsr_hift.safetensors": 142047920,
+        "v2/ar.safetensors": 358816960,
+        "v2/cfm.safetensors": 353295896,
+        "v2/vc_wrapper.json": 3637,
+        "wav2vec2-xls-r-300m/config.json": 1568,
+        "wav2vec2-xls-r-300m/model.safetensors": 1269611592,
+        "whisper-small/config.json": 1967,
+        "whisper-small/model.safetensors": 966995080
+      }
+    },
+    "mlx-community/index-tts2-mlx": {
+      "main": {
+        "bigvgan/config.json": 1405,
+        "bigvgan/model.safetensors": 449018836,
+        "bpe.model": 475997,
+        "campplus.safetensors": 27846536,
+        "config.yaml": 2882,
+        "feat1.safetensors": 56304,
+        "feat2.safetensors": 374000,
+        "gpt.safetensors": 3484477924,
+        "qwen0.6bemo4-merge/config.json": 727,
+        "qwen0.6bemo4-merge/generation_config.json": 117,
+        "qwen0.6bemo4-merge/merges.txt": 1671853,
+        "qwen0.6bemo4-merge/model.safetensors": 1192135096,
+        "qwen0.6bemo4-merge/tokenizer.json": 11422654,
+        "qwen0.6bemo4-merge/tokenizer_config.json": 5433,
+        "qwen0.6bemo4-merge/vocab.json": 2776833,
+        "s2mel.safetensors": 414842448,
+        "semantic_codec_model.safetensors": 177183712,
+        "w2v-bert-2.0/config.json": 1874,
+        "w2v-bert-2.0/model.safetensors": 2322063736,
+        "w2v-bert-2.0/preprocessor_config.json": 275,
+        "wav2vec2bert_stats.safetensors": 8496
+      }
+    },
+    "mlx-community/supertonic-3-mlx": {
+      "main": {
+        "config/tts.json": 8253,
+        "config/unicode_indexer.json": 277676,
+        "ggml/supertonic.safetensors": 396993648,
+        "voice_styles/F1.json": 292046,
+        "voice_styles/F2.json": 292423,
+        "voice_styles/F3.json": 290794,
+        "voice_styles/F4.json": 291808,
+        "voice_styles/F5.json": 291479,
+        "voice_styles/M1.json": 291748,
+        "voice_styles/M2.json": 292055,
+        "voice_styles/M3.json": 290198,
+        "voice_styles/M4.json": 291522,
+        "voice_styles/M5.json": 291469
+      }
+    },
+    "mohammedaly22/QwenCleo-ASR": {
+      "main": {
+        "chat_template.json": 1161,
+        "config.json": 5872,
+        "generation_config.json": 142,
+        "merges.txt": 1671853,
+        "model.safetensors": 4076191640,
+        "preprocessor_config.json": 330,
+        "tokenizer.json": 11429377,
+        "tokenizer_config.json": 12487,
+        "vocab.json": 2776833
+      }
+    },
+    "mohammedaly22/QwenCleo-ASR-GGUF": {
+      "main": {
+        "qwencleo-asr-f16.gguf": 4092119456,
+        "qwencleo-asr-q8_0.gguf": 2477476256
+      }
+    },
+    "mohammedaly22/VoiceTut-TTS-GGUF": {
+      "main": {
+        "voicetut-tts-f16.gguf": 1639524576,
+        "voicetut-tts-q8_0.gguf": 1350264224
+      }
+    },
+    "moonshine-ai/moonshine-streaming-medium": {
+      "main": {
+        "config.json": 1739,
+        "model.safetensors": 1063634564,
+        "tokenizer.json": 1676069
+      }
+    },
+    "moonshine-ai/moonshine-streaming-small": {
+      "main": {
+        "config.json": 1579,
+        "model.safetensors": 560571228,
+        "tokenizer.json": 1676069
+      }
+    },
+    "moonshine-ai/moonshine-streaming-tiny": {
+      "main": {
+        "config.json": 1421,
+        "model.safetensors": 176237308,
+        "tokenizer.json": 1676069
+      }
+    },
+    "n4ze3m/tiny-voca": {
+      "main": {
+        "gguf/tiny-voca-orig.gguf": 23568000
+      }
+    },
+    "netease-youdao/Confucius4-R2T2": {
+      "main": {
+        "added_tokens.json": 1566,
+        "chat_template.json": 1161,
+        "config.json": 6195,
+        "generation_config.json": 142,
+        "merges.txt": 1671853,
+        "model.safetensors": 4076191640,
+        "preprocessor_config.json": 330,
+        "special_tokens_map.json": 1008,
+        "tokenizer.json": 11429499,
+        "tokenizer_config.json": 12487,
+        "vocab.json": 2776833
+      }
+    },
+    "nvidia/nemotron-3.5-asr-streaming-0.6b": {
+      "main": {
+        "config.json": 1376,
+        "model.safetensors": 2552062944,
+        "processor_config.json": 2519,
+        "tokenizer.json": 752051
+      }
+    },
+    "onicubag/xTTSv2-GGUF": {
+      "main": {
+        "mel_norms.bin": 320,
+        "q4_k_m/mel_norms.bin": 320,
+        "q4_k_m/xtts-v2-gpt-q4_k_m.gguf": 290444352,
+        "q4_k_m/xtts-v2-vocoder-f16.gguf": 76195712,
+        "q8_0/mel_norms.bin": 320,
+        "q8_0/xtts-v2-gpt-q8_0.gguf": 491865632,
+        "q8_0/xtts-v2-vocoder-f16.gguf": 76195712,
+        "xtts-v2-gpt.gguf": 1677101792,
+        "xtts-v2-vocoder-f16.gguf": 76195712
+      }
+    },
+    "oruk/oruk-fourier-2b": {
+      "8c2a8871f1304aa2f634da4fb95e24438c4945b9": {
+        "config.json": 2479,
+        "generation_config.json": 836102,
+        "model.safetensors": 4076193080,
+        "processor_config.json": 487,
+        "tokenizer.json": 11429377,
+        "tokenizer_config.json": 1446
+      }
+    },
+    "pentacoxian-dev/drama3-small-GGUF": {
+      "main": {
+        "drama3-small-IQ3_XXS.gguf": 10460748576
+      }
+    },
+    "phuocnguyen90/VieNeu-TTS-v3-Turbo-GGUF": {
+      "main": {
+        "model.gguf": 170482368
+      }
+    },
+    "pnnbao-ump/VieNeu-TTS-v3-Turbo": {
+      "main": {
+        "gguf/vieneu-v3-turbo-bf16.gguf": 292024704,
+        "gguf/vieneu-v3-turbo-q8_0.gguf": 187917664,
+        "gguf/voices/manifest.json": 3855,
+        "gguf/voices/minh_quan_pro/ref_codes.txt": 4348,
+        "gguf/voices/minh_quan_pro/speaker.emb.txt": 2206
+      }
+    },
+    "samuel-vitorino/sopro-v2-turbo": {
+      "main": {
+        "config.json": 4481,
+        "model.safetensors": 486332212,
+        "semantic_encoder.safetensors": 82497708,
+        "sopro-v2-turbo-f16.gguf": 317653216,
+        "speaker_encoder.safetensors": 10784100,
+        "tokenizer.model": 370821,
+        "vocoder.safetensors": 54348240
+      }
+    },
+    "syvai/edda-v0.2-large-hurtig": {
+      "e51b9e9bc1d9e8028f45f154473d65b96955758b": {
+        "LICENSE": 11358,
+        "NOTICE": 642,
+        "config.json": 1225,
+        "drafter.safetensors": 340831920,
+        "drafter_config.json": 130,
+        "generation_config.json": 3893,
+        "merges.txt": 493869,
+        "model.safetensors": 3087130976,
+        "tokenizer.json": 2480617,
+        "tokenizer_config.json": 282843,
+        "vocab.json": 1036558
+      }
+    },
+    "syvai/hviske-v5.3": {
+      "main": {
+        "config.json": 4104,
+        "generation_config.json": 167,
+        "model.safetensors": 4131796208,
+        "tokenizer.model": 492827
+      }
+    },
+    "trklou/audio.cpp": {
+      "main": {
+        "habibi-alg/habibi-alg-orig.gguf": 1403126752,
+        "habibi-alg/vocab.txt": 11792,
+        "habibi-egy/habibi-egy-orig.gguf": 1403231392,
+        "habibi-egy/vocab.txt": 11983,
+        "habibi-irq/habibi-irq-orig.gguf": 1403150784,
+        "habibi-irq/vocab.txt": 11829,
+        "habibi-mar/habibi-mar-orig.gguf": 1403141120,
+        "habibi-mar/vocab.txt": 11813,
+        "habibi-msa/habibi-msa-orig.gguf": 1403059072,
+        "habibi-msa/vocab.txt": 11698,
+        "habibi-sau/habibi-sau-orig.gguf": 1403137024,
+        "habibi-sau/vocab.txt": 11807,
+        "habibi-uae/habibi-uae-orig.gguf": 1403147264,
+        "habibi-uae/vocab.txt": 11823,
+        "habibi-unified/habibi-unified-orig.gguf": 1403189792,
+        "habibi-unified/vocab.txt": 11920,
+        "vocos-mel-24khz/vocos-mel-24khz-orig.gguf": 54351520
+      }
+    }
   },
-  "release": "v0.9.7"
+  "release": "v0.9.9"
 }

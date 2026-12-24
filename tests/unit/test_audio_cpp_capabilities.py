@@ -19,6 +19,24 @@ from utils.audio_cpp.catalog import AUDIO_CPP_RELEASE_TAG, _load_bundled_catalog
 
 
 @pytest.mark.unit
+def test_download_estimates_follow_files_across_runtime_releases(monkeypatch):
+    from dataclasses import replace
+    from utils.audio_cpp import capabilities
+
+    catalog = _load_bundled_catalog()
+    monkeypatch.setattr(capabilities, "load_catalog", lambda: replace(catalog, release_tag="v0.10.0"))
+    package = catalog.packages["dramabox_q8_0"]
+    assert public_capabilities()["packages"][package.id]["estimated_download_bytes"] == 18942803808
+    for changed in (
+        replace(package, files=package.files + ("extra.gguf",)),
+        replace(package, download={**package.download, "revision": "different"}),
+        replace(package, download={**package.download, "repo": "other/repo"}),
+    ):
+        monkeypatch.setitem(catalog.packages, package.id, changed)
+        assert public_capabilities()["packages"][package.id]["estimated_download_bytes"] is None
+
+
+@pytest.mark.unit
 def test_capability_overlay_covers_the_pinned_catalog():
     from utils.audio_cpp.capabilities import _size_snapshot
 
@@ -90,8 +108,9 @@ def test_capability_overlay_covers_the_pinned_catalog():
         assert index_25["inline_controls"] is True and "ja" in index_25["languages"]
     elif public["release"] == AUDIO_CPP_RELEASE_TAG:
         assert public["packages"]["qwen3_tts_1_7b_base_q8_0"]["estimated_download_bytes"] == 2695175104
-    else:
-        assert public["packages"]["qwen3_tts_1_7b_base_q8_0"]["estimated_download_bytes"] is None
+    if "fish_drama3_q4_experts_q8_backbone" in public["packages"]:
+        drama = public["packages"]["fish_drama3_q4_experts_q8_backbone"]
+        assert drama["estimated_download_bytes"] == 24603394560
     mio = public["packages"]["miotts_1_7b_q8_0"]
     assert mio["dependencies"] == ["miocodec_q8_0"]
     aux = get_package_dependencies("miotts_1_7b_q8_0")[0]

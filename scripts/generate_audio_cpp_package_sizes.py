@@ -1,4 +1,4 @@
-"""Refresh the pinned Audio.cpp size snapshot using Hub file metadata only."""
+"""Refresh the managed Audio.cpp size snapshot using Hub file metadata only."""
 
 import argparse
 from collections import defaultdict
@@ -8,36 +8,33 @@ import json
 from pathlib import Path
 import sys
 
-from huggingface_hub import HfApi, RepoFile
+from huggingface_hub import HfApi
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from utils.audio_cpp.catalog import load_catalog
-from utils.audio_cpp.releases import STABLE_RELEASE
+from utils.audio_cpp.releases import stable_version
 
 
 def file_sizes(key, paths):
     repo, revision = key
     api = HfApi(token=False)
-    result = {}
-    paths = sorted(paths)
-    for start in range(0, len(paths), 100):
-        for item in api.get_paths_info(repo, paths[start:start + 100], revision=revision):
-            if isinstance(item, RepoFile):
-                result[item.path] = item.size
-    return result
+    # Public model metadata can include sizes even when file access is gated.
+    info = api.model_info(repo, revision=revision, files_metadata=True)
+    return {item.rfilename: item.size for item in info.siblings
+            if item.rfilename in paths and item.size is not None}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checked-at", default=date.today().isoformat())
+    parser.add_argument("--write", action="store_true", help="Replace the Suite size snapshot.")
     args = parser.parse_args()
     checked_at = date.fromisoformat(args.checked_at).isoformat()
     catalog = load_catalog()
-    if catalog.release_tag != STABLE_RELEASE.tag:
-        parser.error(f"Install and verify the pinned Audio.cpp runtime ({STABLE_RELEASE.tag}) first.")
+    stable_version(catalog.release_tag)  # Reject the bundled fallback catalog.
 
     groups = defaultdict(set)
     for package in catalog.iter_packages():
@@ -54,18 +51,33 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
         by_repo = dict(pool.map(lookup, groups))
 
-    sizes = {}
+    path = ROOT / "utils/audio_cpp/package_size_snapshot.json"
+    file_sizes_by_repo = {}
+    # Keep immutable downloads still used by older managed runtimes.
+    if path.exists():
+        previous = json.loads(path.read_text(encoding="utf-8")).get("file_sizes", {})
+        for repo, revisions in previous.items():
+            for revision, files in revisions.items():
+                if len(revision) == 40 and all(c in "0123456789abcdef" for c in revision):
+                    file_sizes_by_repo.setdefault(repo, {})[revision] = files
+    for (repo, revision), files in by_repo.items():
+        if not files:
+            parser.error(f"No metadata for {repo}@{revision}. Keeping the existing snapshot.")
+        file_sizes_by_repo.setdefault(repo, {})[revision] = files
     for package in catalog.iter_packages():
-        files = by_repo.get((package.repo, package.revision), {})
-        if package.can_download and all(name in files for name in package.files):
-            sizes[package.id] = sum(files[name] for name in package.files)
-        elif package.can_download:
-            print(f"Incomplete size metadata: {package.id}", file=sys.stderr)
-    if not sizes:
-        parser.error("No packages returned complete size metadata; keep the existing snapshot.")
+        if package.can_download:
+            missing = set(package.files) - by_repo[package.repo, package.revision].keys()
+            if missing:
+                print(f"Incomplete size metadata: {package.id}: {sorted(missing)}", file=sys.stderr)
+    if not by_repo:
+        parser.error("No downloadable packages.")
 
-    print(json.dumps({"release": catalog.release_tag, "checked_at": checked_at, "package_sizes": sizes},
-                     indent=2, sort_keys=True))
+    snapshot = {"release": catalog.release_tag, "checked_at": checked_at, "file_sizes": file_sizes_by_repo}
+    output = json.dumps(snapshot, indent=2, sort_keys=True)
+    if args.write:
+        path.write_text(output + "\n", encoding="utf-8")
+    else:
+        print(output)
 
 
 if __name__ == "__main__":

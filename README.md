@@ -64,23 +64,23 @@ The optional **Audio.cpp Multi-TTS Engine** connects to the Suite's existing TTS
 
 <!-- AUDIO_CPP_MODEL_TABLE_START -->
 
-> **Catalog snapshot: December 2, 2026 · Audio.cpp v0.9.7.** This is what we’ve documented from the Audio.cpp catalog and model research so far. Your installed runtime may offer newer models or more packages. Being listed does not mean a model or feature has been tested in ComfyUI.
+> **Catalog snapshot: December 23, 2026 · Audio.cpp v0.9.9.** This is what we’ve documented from the Audio.cpp catalog and model research so far. Your installed runtime may offer newer models or more packages. Being listed does not mean a model or feature has been tested in ComfyUI.
 
-This snapshot includes **105 model families and 368 selectable packages**. Here are a few starting points:
+This snapshot includes **113 model families and 406 selectable packages**. Here are a few starting points:
 
-| Model / package                                                                                   | Task      | Original release                                                                                                           | Est. download | Languages          | What it offers                                                                  |
-| ------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------ | ------------------------------------------------------------------------------- |
-| [Kokoro 82M Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`kokoro_tts`                              | TTS / SRT | [2025-01-27](<https://huggingface.co/hexgrad/Kokoro-82M/blob/55bb9b01502af2e69d1961bc4c31d45e24ebf4b8/README.md>) (family) | 181 MiB       | 9 listed (family)  | Built-in voices (upstream); No reference audio. Not Suite-tested.               |
-| [PocketTTS English Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`pocket_tts`                       | TTS / SRT | [2026-01-13](<https://kyutai.org/blog/2026-01-13-pocket-tts/>) (family)                                                    | 128 MiB       | 7 listed (family)  | Optional voice cloning.                                                         |
-| [Oruk Fourier 2B (English, local noncommercial use)](docs/AUDIO_CPP_MODELS.md#asr)<br>`qwen3_asr` | ASR       | [2026-11-22](<https://huggingface.co/oruk/oruk-fourier-2b/commit/8c2a8871f130>)                                            | 3.81 GiB      | English            | Word timestamps with optional aligner; Diarization unverified; CC BY-NC 4.0.    |
-| [VibeVoice ASR Streaming 7B Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#asr)<br>`vibevoice_asr_streaming` | ASR       | [2026-09-03](<https://github.com/microsoft/VibeVoice>) (family)                                                            | 9.18 GiB      | 10 listed (family) | Timing unverified; Speaker turns (upstream). Not Suite-tested.                  |
-| [SeedVC-MLX Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#voice-conversion)<br>`seed_vc`                    | VC        | [2024-04-16](<https://github.com/Plachtaa/seed-vc#changelogs>) (family)                                                    | 2.91 GiB      | Language-agnostic  | Converts source audio to match a target voice; target reference audio required. |
+| Model / package | Task | Original release | Est. download | Languages | What it offers |
+| --- | --- | --- | --- | --- | --- |
+| [Kokoro 82M Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`kokoro_tts` | TTS / SRT | [2025-01-27](<https://huggingface.co/hexgrad/Kokoro-82M/blob/55bb9b01502af2e69d1961bc4c31d45e24ebf4b8/README.md>) (family) | 181 MiB | 9 listed (family) | Built-in voices (upstream); No reference audio. Not Suite-tested. |
+| [PocketTTS English Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`pocket_tts` | TTS / SRT | [2026-01-13](<https://kyutai.org/blog/2026-01-13-pocket-tts/>) (family) | 128 MiB | 7 listed (family) | Optional voice cloning. |
+| [Oruk Fourier 2B (English, local noncommercial use)](docs/AUDIO_CPP_MODELS.md#asr)<br>`qwen3_asr` | ASR | [2026-11-22](<https://huggingface.co/oruk/oruk-fourier-2b/commit/8c2a8871f130>) | 3.81 GiB | English | Word timestamps with optional aligner; Diarization unverified; CC BY-NC 4.0. |
+| [VibeVoice ASR Streaming 7B Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#asr)<br>`vibevoice_asr_streaming` | ASR | [2026-09-03](<https://github.com/microsoft/VibeVoice>) (family) | 9.18 GiB | 10 listed (family) | Timing unverified; Speaker turns (upstream). Not Suite-tested. |
+| [SeedVC-MLX Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#voice-conversion)<br>`seed_vc` | VC | [2024-04-16](<https://github.com/Plachtaa/seed-vc#changelogs>) (family) | 2.91 GiB | Language-agnostic | Converts source audio to match a target voice; target reference audio required. |
 
 [Browse the full Audio.cpp model tables →](docs/AUDIO_CPP_MODELS.md)
 
 <!-- AUDIO_CPP_MODEL_TABLE_END -->
 
-[Set up Audio.cpp](#optional-audiocpp-setup) · [Browse Audio.cpp's upstream model table](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/README.md#supported-models) · [Check model licenses](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/model_licenses.md)
+[Set up Audio.cpp](#optional-audiocpp-setup) · [Browse Audio.cpp's upstream model table](https://github.com/0xShug0/audio.cpp/blob/v0.9.9/README.md#supported-models) · [Check model licenses](https://github.com/0xShug0/audio.cpp/blob/v0.9.9/docs/model_licenses.md)
 
 ## 🚀 Project Evolution Timeline
 

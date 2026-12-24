@@ -279,20 +279,25 @@ def _package_voice_features(family, voice_mode: Any) -> Dict[str, bool | None]:
     }
 
 
+def _snapshot_bytes(package, snapshot):
+    # Runtime releases often share files. Only count complete, matching downloads.
+    files = snapshot["file_sizes"].get(package.repo, {}).get(package.revision, {})
+    if package.can_download and package.files and all(path in files for path in package.files):
+        return sum(files[path] for path in package.files)
+    return None
+
+
 def public_capabilities() -> Dict[str, Any]:
     catalog = load_catalog()
     overlay = _load_overlay()
     snapshot = _size_snapshot()
-    if catalog.release_tag == snapshot["release"]:
-        raw_sizes, checked_at = snapshot["package_sizes"], snapshot["checked_at"]
-    elif catalog.release_tag == AUDIO_CPP_RELEASE_TAG:
-        raw_sizes, checked_at = overlay.get("package_sizes") or {}, "2026-08-13"
-    else:
-        raw_sizes, checked_at = {}, None
+    bundled = catalog.release_tag == AUDIO_CPP_RELEASE_TAG
+    checked_at = "2026-08-13" if bundled else snapshot["checked_at"]
     variants = _load_research().get("package_metadata") or {}
     packages = {}
     for package_id, package in catalog.packages.items():
-        size = raw_sizes.get(package_id)
+        size = ((overlay.get("package_sizes") or {}).get(package_id) if bundled
+                else _snapshot_bytes(package, snapshot))
         metadata = variants.get(package_id) or {}
         if metadata.get("original_release") is not None:
             _validate_original_release(package_id, metadata["original_release"])

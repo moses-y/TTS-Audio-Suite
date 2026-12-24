@@ -496,6 +496,90 @@ original_releases:
 
 # Genuine package differences that aren't described by family-level metadata.
 package_metadata:
+  # Source checkpoint uploads. License references: audio.cpp v0.9.9 docs/model_licenses.md and model specs.
+  chotu_tts_v0_3_f32:
+    license: Apache-2.0
+    original_release: {date: "2026-11-26", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/KingNish/Chotu-TTS-v0.3/commit/30e93d70357a285b16845cc70e638dcca829c0f1"}
+  gigaedge_tts_f32: &gigaedge_tts_source
+    license: MIT (voice models), Apache-2.0 (BERT layer)
+    original_release: {date: "2026-11-26", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/ai-sage/GigaEdge-Models/commit/d73a095e41605a0c943b3058d37b63e62c77fb5f"}
+  gigaedge_tts_f16: *gigaedge_tts_source
+  irodori_tts_v5_small_q8_0: &irodori_tts_v5_small_source
+    license: MIT
+    original_release: {date: "2026-12-07", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/Aratako/Irodori-TTS-v5-Small/commit/8533b9486af365f53567fb56bd53178f12058152"}
+  irodori_tts_v5_small_f16: *irodori_tts_v5_small_source
+  irodori_tts_v5_small_mf_q8_0: &irodori_tts_v5_small_mf_source
+    license: MIT
+    original_release: {date: "2026-12-10", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF/commit/add78d8687cf8b99808ca79adf2212e1c3ee2aa6"}
+  irodori_tts_v5_small_mf_f16: *irodori_tts_v5_small_mf_source
+  libra_tts_q8_0: &libra_tts_source
+    license: Apache-2.0
+    original_release: {date: "2026-11-24", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/Ekam/Libra-TTS/commit/4a7835ada3d7e2fb59f5e03f20b9d5b8fe60272c"}
+  libra_tts_f16: *libra_tts_source
+  libra_tts_bf16: *libra_tts_source
+  longcat_audiodit2_nar_3_5b_dmdr_f16: &longcat_audiodit2_source
+    license: MIT, Apache-2.0 (UMT5)
+    original_release: {date: "2026-12-09", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/commit/f5b89d0bbb154fb41b7cc4136d758441399d1c83"}
+  longcat_audiodit2_nar_3_5b_dmdr_q8_0: *longcat_audiodit2_source
+  reverb_tts_q8_0: &reverb_source
+    license: CC BY-NC 4.0
+    original_release: {date: "2026-11-19", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/software-mansion/Reverb-TTS/commit/f37e30ccd9d48acf74e5206f30e65afcee3b7d00"}
+  reverb_tts_f16: *reverb_source
+  cohere_transcribe_2_q8_0: &cohere_transcribe_2_source
+    license: Apache-2.0
+    original_release: {date: "2026-12-04", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/commit/77da1ffc0fb0783fa8a297b36c2d7e4e0d26df6d"}
+  cohere_transcribe_2_bf16: *cohere_transcribe_2_source
+  cohere_transcribe_2_nano_q8_0: &cohere_transcribe_2_nano_source
+    license: Apache-2.0
+    original_release: {date: "2026-12-04", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/commit/bf13328378932fad899ac9512a792075df9b2316"}
+  cohere_transcribe_2_nano_bf16: *cohere_transcribe_2_nano_source
+  fish_realtime_q8_0: &fish_realtime_source
+    license: Fish Audio Community License v1.1
+    original_release: {date: "2026-12-11", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/fishaudio/realtime1-mini-thinker/commit/27d88644df6d3d6f63cff381a3fe81880bd7600f"}
+  fish_realtime_q4_experts_q8_backbone: *fish_realtime_source
+  fish_realtime_q3_experts_q8_backbone: *fish_realtime_source
+  edda_v0_2_large_hurtig_q8_0: &edda_v0_2_large_hurtig_source
+    license: Apache-2.0
+    original_release: {date: "2026-10-30", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/syvai/edda-v0.2-large-hurtig/commit/e51b9e9bc1d9e8028f45f154473d65b96955758b"}
+  edda_v0_2_large_hurtig_f16: *edda_v0_2_large_hurtig_source
+  edda_v0_2_large_hurtig_safetensors: *edda_v0_2_large_hurtig_source
+  gigaam_multilingual_v2_rnnt_f16: &gigaam_multilingual_v2_source
+    license: MIT
+    original_release: {date: "2026-11-27", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/commit/c9d7aee4afe99fcc50064ac3ebab35d7db6fbc36"}
+  gigaam_multilingual_v2_rnnt_q8_0: *gigaam_multilingual_v2_source
+  gigaam_multilingual_ctc_f32: &gigaam_multilingual_source
+    license: MIT
+    original_release: {date: "2026-07-14", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/ai-sage/GigaAM-Multilingual/commit/2f8a57144e6ec3adfd32fe0484d9ea9913305bc8"}
+  gigaam_multilingual_ctc_f16: *gigaam_multilingual_source
+  gigaam_multilingual_large_ctc_f32: *gigaam_multilingual_source
+  gigaam_multilingual_large_ctc_f16: *gigaam_multilingual_source
+  kitten_tts_2_mini_f32:
+    license: Apache-2.0
+    original_release: {date: "2026-11-13", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/KittenML/kitten-tts-2-mini/commit/c01797caec3967b400da457656e011eb81f530a4"}
+  audio_flamingo_next_q4_k: &audio_flamingo_next_source
+    original_release: {date: "2026-04-05", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/nvidia/audio-flamingo-next-hf/commit/5b033298ae1f1294b8b959fd5ad5c984a3284ec5"}
+  audio_flamingo_next_q8_0: *audio_flamingo_next_source
+  audio_flamingo_next_bf16: *audio_flamingo_next_source
+  music_flamingo_2601_q8_0:
+    original_release: {date: "2026-01-01", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/nvidia/music-flamingo-2601-hf/commit/155a1a1b38b0a4b0a03f4f83a4f2d5dbe1ebc829"}
+  piper_lessac_medium_orig:
+    original_release: {date: "2023-06-26", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/rhasspy/piper-voices/commit/2f8dbe0bb0dde986411632bf014a13cdbe6596e7"}
+  whisper_large_v3_turbo_q8_0:
+    license: MIT
+    original_release: {date: "2024-10-01", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/openai/whisper-large-v3-turbo/commit/f1baaf0c070fd03fc67d773bebeff75023422b6d"}
+  thewhisper_large_v3_turbo_q8_0:
+    license: CC BY 4.0
+    original_release: {date: "2025-10-27", precision: day, source_type: hf_commit_proxy, confidence: medium, source_url: "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/commit/64f714e9dacd89d9a5553d30a9edf5567c26eda6"}
+  gradium_phonon_40m_ar_q8_0: {languages: [ar], license: CC BY-NC 4.0}
+  gradium_phonon_40m_nl_q8_0: {languages: [nl], license: CC BY-NC 4.0}
+  gradium_phonon_40m_fi_q8_0: {languages: [fi], license: CC BY-NC 4.0}
+  gradium_phonon_40m_hi_q8_0: {languages: [hi], license: CC BY-NC 4.0}
+  gradium_phonon_40m_it_q8_0: {languages: [it], license: CC BY-NC 4.0}
+  gradium_phonon_40m_ja_q8_0: {languages: [ja], license: CC BY-NC 4.0}
+  gradium_phonon_40m_ko_q8_0: {languages: [ko], license: CC BY-NC 4.0}
+  gradium_phonon_40m_no_q8_0: {languages: ["no"], license: CC BY-NC 4.0}
+  gradium_phonon_40m_pl_q8_0: {languages: [pl], license: CC BY-NC 4.0}
+  gradium_phonon_40m_sv_q8_0: {languages: [sv], license: CC BY-NC 4.0}
   # The shared loader has two variants. The 2.5 pronunciation markup and
   # additional languages are documented per variant, not for all IndexTTS2.
   index_tts2_q8_0: &index_tts2_original
@@ -595,6 +679,7 @@ package_metadata:
     languages: [fr]
     license: CC BY-NC 4.0
   gradium_phonon_40m_multilingual_q8_0:
+    languages: [en, fr, de, es, pt]
     license: CC BY-NC 4.0
   # Same Qwen3 variant metadata across its precision and format packages.
   qwen3_tts_1_7b_base_q8_0: &qwen_base

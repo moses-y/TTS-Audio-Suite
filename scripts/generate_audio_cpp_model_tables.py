@@ -11,8 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from utils.audio_cpp.capabilities import public_capabilities
-from utils.audio_cpp.releases import STABLE_RELEASE
+from utils.audio_cpp.capabilities import _size_snapshot, public_capabilities
 
 
 START = "<!-- AUDIO_CPP_MODEL_TABLE_START -->"
@@ -267,8 +266,12 @@ def model_guide(data):
             table(("Model / picker IDs", "Original release", "Est. download", "Languages", "Capabilities", "Suite status"), rows),
         ))
     lines.append(
-        "To regenerate both tables, run `python scripts/generate_audio_cpp_model_tables.py` from the repo root "
-        "with the verified pinned Audio.cpp runtime already installed. Add `--check` to verify without writing."
+        "## Refreshing the catalog\n\n"
+        "Use a verified Suite-managed Audio.cpp installation. From the repository root, run "
+        "`python scripts/generate_audio_cpp_package_sizes.py --write` to refresh Hugging Face file metadata. "
+        "Review any missing files and update checkpoint facts in `utils/audio_cpp/catalog_research.yaml`. "
+        "Then run `python scripts/generate_audio_cpp_model_tables.py` to rebuild this guide and the README. "
+        "Add `--check` to the table command to verify both files without writing."
     )
     return "\n\n".join(lines) + "\n"
 
@@ -279,8 +282,8 @@ def main():
     args = parser.parse_args()
 
     data = public_capabilities()
-    if data["release"] != STABLE_RELEASE.tag or not data["sizes_checked_at"]:
-        parser.error(f"Use the locally installed, verified Audio.cpp {STABLE_RELEASE.tag} runtime and its matching size snapshot.")
+    if data["release"] != _size_snapshot()["release"] or not data["sizes_checked_at"]:
+        parser.error("Refresh package sizes with the same verified managed runtime first.")
 
     readme = ROOT / "README.md"
     current_readme = readme.read_text(encoding="utf-8")
