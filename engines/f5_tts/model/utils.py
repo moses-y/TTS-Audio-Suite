@@ -212,10 +212,9 @@ def convert_text_with_tokenizer(text_list, vocab_char_map=None, tokenizer_path=N
             for text in text_list:
                 # Encode text to tokens
                 encoding = hf_tokenizer.encode(text)
-                # Get token strings (not IDs) - F5-TTS needs token strings
-                token_strings = encoding.tokens
-                # Join tokens with spaces for F5-TTS compatibility
-                final_text_list.append(' '.join(token_strings))
+                # TTS Audio Suite patch: list_str_to_idx iterates each sequence.
+                # Joining it would split BPE pieces into individual characters.
+                final_text_list.append(encoding.tokens)
 
             print(f"🔤 Processed {len(text_list)} texts with HuggingFace tokenizer")
             return final_text_list
@@ -250,7 +249,9 @@ def convert_char_to_pinyin(text_list, polyphone=True):
         for seg in jieba.cut(text):
             seg_byte_len = len(bytes(seg, "UTF-8"))
             if seg_byte_len == len(seg):  # if pure alphabets and symbols
-                if char_list and seg_byte_len > 1 and char_list[-1] not in " :'\"":
+                # TTS Audio Suite patch: jieba splits Latin words at diacritics.
+                # Keep e.g. "końcem" together while retaining the space after pinyin.
+                if char_list and seg_byte_len > 1 and char_list[-1] not in " :'\"" and not char_list[-1].isalpha():
                     char_list.append(" ")
                 char_list.extend(seg)
             elif polyphone and seg_byte_len == 3 * len(seg):  # if pure east asian characters

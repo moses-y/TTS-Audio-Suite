@@ -80,11 +80,6 @@ class PyTorchPatches:
            - Root cause: TorchCodec DLL doesn't support Windows
            - Fix: Globally monkey-patch to use scipy.io.wavfile (pure Python, no native deps)
 
-        2. PyTorch 2.9 changed torchaudio.load() behavior
-           - Returns raw int16 values (±32767) instead of normalized float [-1, 1]
-           - Handled by safe_load_audio() utility function which normalizes audio after loading
-           - This global patch ensures scipy fallback also normalizes consistently
-
         Implementation: Globally monkey-patches save/load for WAV files to use scipy,
         which is pure Python with no dependencies (no FFmpeg, no TorchCodec DLL).
         This fixes ALL direct torchaudio.save/load calls across the entire codebase without
@@ -145,7 +140,7 @@ class PyTorchPatches:
                 """
                 Wrapper for torchaudio.load that uses scipy for WAV files to avoid TorchCodec DLL issues.
                 Falls back to original torchaudio.load for non-WAV formats.
-                Also normalizes int16 audio to float [-1, 1] range (PyTorch 2.9 change).
+                Convert integer PCM using the sample format reported by scipy.
                 """
                 try:
                     # Handle both file paths (str) and file-like objects (BytesIO)
@@ -159,13 +154,12 @@ class PyTorchPatches:
                     if is_wav:
                         # Load with scipy
                         sample_rate, waveform_np = scipy_wavfile.read(uri)
-                        waveform = torch.from_numpy(waveform_np.astype(np.float32))
+                        from utils.audio.pcm import pcm_to_float
 
-                        # Normalize int16 range to float [-1, 1]
-                        # PyTorch 2.9 changed behavior to return raw int16 values
-                        max_val = torch.max(torch.abs(waveform))
-                        if max_val > 1.0:
-                            waveform = waveform / 32767.0
+                        # scipy may expose a read-only buffer for in-memory WAV files.
+                        if not waveform_np.flags.writeable:
+                            waveform_np = waveform_np.copy()
+                        waveform = pcm_to_float(torch.from_numpy(waveform_np))
 
                         # Reshape to (channels, samples) format
                         if waveform.ndim == 1:

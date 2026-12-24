@@ -128,7 +128,7 @@ class BaseF5TTSNode(BaseChatterBoxNode):
                             temperature: float = 0.8, speed: float = 1.0,
                             target_rms: float = 0.1, cross_fade_duration: float = 0.15,
                             nfe_step: int = 32, cfg_strength: float = 2.0, 
-                            auto_phonemization: bool = True) -> torch.Tensor:
+                            auto_phonemization: bool = True, seed: int = 0) -> torch.Tensor:
         """Generate audio using F5-TTS with reference audio+text"""
         if self.f5tts_model is None:
             raise RuntimeError("F5-TTS model not loaded. Call load_f5tts_model() first.")
@@ -145,7 +145,8 @@ class BaseF5TTSNode(BaseChatterBoxNode):
             cross_fade_duration=cross_fade_duration,
             nfe_step=nfe_step,
             cfg_strength=cfg_strength,
-            auto_phonemization=auto_phonemization
+            auto_phonemization=auto_phonemization,
+            seed=seed,
         )
 
     def generate_f5tts_with_pause_tags(self, text: str, ref_audio_path: str, ref_text: str,
@@ -172,6 +173,8 @@ class BaseF5TTSNode(BaseChatterBoxNode):
             If extract_edit_tags=True and edit tags present: List of dicts with waveform, text, edit_tags
             If extract_edit_tags=True and no edit tags: Generated audio tensor (backward compatible)
         """
+        generation_kwargs["seed"] = seed
+
         # Extract edit tags if requested (before pause processing)
         if extract_edit_tags:
             from utils.text.step_audio_editx_special_tags import parse_edit_tags_with_iterations

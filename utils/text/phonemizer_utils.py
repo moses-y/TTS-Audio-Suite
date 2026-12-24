@@ -62,13 +62,14 @@ class UniversalPhonemizer:
         else:
             return "fallback (character-based processing)"
     
-    def phonemize_text(self, text: str, language: str = "en") -> str:
+    def phonemize_text(self, text: str, language: str = "en", *, strict: bool = False) -> str:
         """
         Convert text to IPA phonemes using available backend.
         
         Args:
             text: Text to phonemize
             language: Language code (e.g. 'pl', 'de', 'fr', 'es')
+            strict: Propagate errors for models that cannot use plain text.
             
         Returns:
             Phonemized text (IPA) or original text if phonemization fails
@@ -84,6 +85,8 @@ class UniversalPhonemizer:
             else:
                 return text  # Fallback: return original text
         except Exception as e:
+            if strict:
+                raise RuntimeError(f"eSpeak phonemization failed for {language}: {e}") from e
             # If phonemization fails, return original text
             print(f"Warning: Phonemization failed for '{text[:50]}...': {e}")
             return text

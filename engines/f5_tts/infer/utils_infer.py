@@ -36,7 +36,8 @@ except ImportError:
     Vocos = None
 
 from ..model import CFM
-from ..model.utils import convert_char_to_pinyin, get_tokenizer
+# TTS Audio Suite patch: import the JSON converter used by custom checkpoints.
+from ..model.utils import convert_char_to_pinyin, convert_text_with_tokenizer, get_tokenizer
 
 
 _ref_audio_cache = {}
@@ -490,15 +491,17 @@ def infer_batch_process(
     generated_waves = []
     spectrograms = []
 
-    if len(ref_text[-1].encode("utf-8")) == 1:
+    # TTS Audio Suite patch: multi3 needs separate IPA conversion and the original
+    # transcript length for timing. Never silently fall back to character input.
+    multi3 = getattr(model_obj, "multi3_tokenizer", None)
+    if multi3 is None and len(ref_text[-1].encode("utf-8")) == 1:
         ref_text = ref_text + " "
 
-    def process_batch(gen_text):
-        local_speed = speed
-        if len(gen_text.encode("utf-8")) < 10:
-            local_speed = 0.3
+    def prepare_text(gen_text):
+        if multi3 is not None:
+            from engines.f5tts.polish import polish_tokens
+            return [polish_tokens(multi3, ref_text, gen_text)]
 
-        # Prepare the text
         text_list = [ref_text + gen_text]
         
         # Use appropriate tokenizer based on model type
@@ -523,6 +526,13 @@ def infer_batch_process(
         except Exception as e:
             print(f"⚠️ Text processing failed: {e}, falling back to pinyin conversion")
             final_text_list = convert_char_to_pinyin(text_list)
+        return final_text_list
+
+    def process_batch(gen_text):
+        local_speed = speed
+        if len(gen_text.encode("utf-8")) < 10:
+            local_speed = 0.3
+        final_text_list = prepare_text(gen_text)
 
         ref_audio_len = audio.shape[-1] // hop_length
         if fix_duration is not None:
@@ -542,6 +552,8 @@ def infer_batch_process(
                 steps=nfe_step,
                 cfg_strength=cfg_strength,
                 sway_sampling_coef=sway_sampling_coef,
+                # TTS Audio Suite patch: the multi3 900k demo uses uniform ODE steps.
+                use_epss=multi3 is None,
             )
             del _
 
@@ -617,6 +629,11 @@ def infer_batch_process(
                     )
 
                     final_wave = new_wave
+
+            # TTS Audio Suite patch: prevent hard clipping when ComfyUI exports integer PCM.
+            peak = np.max(np.abs(final_wave), initial=0)
+            if peak > 1.0:
+                final_wave = final_wave * (0.95 / peak)
 
             # Create a combined spectrogram
             combined_spectrogram = np.concatenate(spectrograms, axis=1)

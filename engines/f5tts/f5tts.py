@@ -224,6 +224,13 @@ class ChatterBoxF5TTS:
             
             # Try to import F5-TTS
             from engines.f5_tts.api import F5TTS
+
+            if self.model_name.removeprefix("local:") == "F5-Polish":
+                from .polish import load_polish_model
+
+                directory = self.ckpt_dir or os.path.join(unified_downloader.tts_dir, "F5-TTS", "F5-Polish")
+                self.f5tts_model = load_polish_model(F5TTS_MODELS["F5-Polish"], directory, vocos_dir, self.device)
+                return
             
             # Check if we have local model directory
             if self.ckpt_dir and os.path.exists(self.ckpt_dir):
@@ -419,12 +426,6 @@ class ChatterBoxF5TTS:
                         model_filename = f"{exp_name}/model_last.safetensors"
                         base_path = f"{exp_name}/"
                         fallback_vocab = None  # This model uses original F5-TTS vocab
-                    elif self.model_name == "F5-Polish":
-                        # Polish multilingual model is in multi3 subfolder
-                        exp_name = model_config["exp"]
-                        model_filename = f"{exp_name}/model_{step}.{ext}"
-                        base_path = f"{exp_name}/"
-                        fallback_vocab = f"{exp_name}/vocab.txt"
                     elif self.model_name == "F5-Hindi-Small":
                         # Hindi Small model from SPRINGLab
                         model_filename = f"model_{step}.{ext}"
@@ -838,7 +839,8 @@ class ChatterBoxF5TTS:
                         cfg_strength=cfg_strength,
                         speed=speed,
                         remove_silence=False,
-                        auto_phonemization=auto_phonemization
+                        auto_phonemization=auto_phonemization,
+                        seed=kwargs.get("seed") or None,
                     )
             finally:
                 # Restore original encoding

@@ -27,15 +27,11 @@ class AudioProcessingUtils:
         3. librosa/audioread fallback for environments where torchaudio is broken
         4. scipy.io.wavfile as a last resort for plain WAV only
 
-        IMPORTANT: Normalizes int16 audio to float [-1, 1] range.
-        PyTorch 2.9 changed torchaudio.load() to return raw int16 values instead
-        of normalized float, so we normalize all loaded audio to [-1, 1] range.
-
         Args:
             audio_path: Path to audio file
 
         Returns:
-            (waveform tensor in [-1, 1] float32 range, sample_rate)
+            (float32 waveform tensor, sample_rate)
 
         Raises:
             Exception: If all loading methods fail
@@ -72,7 +68,7 @@ class AudioProcessingUtils:
                         # WAV-only fallback for environments where every richer decoder is broken.
                         from scipy.io import wavfile as scipy_wavfile
                         sample_rate, waveform_np = scipy_wavfile.read(audio_path)
-                        waveform = torch.from_numpy(waveform_np).float()
+                        waveform = torch.from_numpy(waveform_np)
                         if waveform.ndim == 1:
                             waveform = waveform.unsqueeze(0)
                         else:
@@ -83,14 +79,8 @@ class AudioProcessingUtils:
                         joined_errors = " | ".join(load_errors)
                         raise RuntimeError(f"Failed to load audio file {audio_path}: {joined_errors}")
 
-        # CRITICAL: Normalize int16 range to float [-1, 1]
-        # PyTorch 2.9 torchaudio.load() returns raw int16 values (±32767)
-        # instead of normalized float like PyTorch 2.8 did
-        max_val = torch.max(torch.abs(waveform))
-        if max_val > 1.0:
-            waveform = waveform / 32767.0
-
-        return waveform, sr
+        from utils.audio.pcm import pcm_to_float
+        return pcm_to_float(waveform), sr
 
     @staticmethod
     def get_audio_duration(audio: torch.Tensor, sample_rate: int) -> float:

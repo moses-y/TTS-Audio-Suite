@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.3.3] - 2026-12-24
+
+### Fixed
+
+- **Critical audio quality fix for voice cloning across multiple engines.** The shared WAV loader could feed a model a reference at twice its recorded level. This could change the delivery or produce harsh, clipped speech. Turning down the output could not undo the distortion. We reproduced the problem in F5-TTS, OmniVoice and VoxCPM2 when they used the affected loading path.
+  - **Who was affected?** The main trigger was a 24-bit or 32-bit integer WAV. Even a 16-bit recording could trigger the bug if an engine converted it to a temporary WAV, as F5-TTS did. Ordinary 16-bit and floating-point WAVs generally played at the intended level when loaded directly. Some engines also read files independently or adjusted the level themselves.
+  - **What should I do?** Update and restart ComfyUI. Keep your original recordings. If a result sounded unusually loud, rough or distorted, regenerate it with audio caching disabled for that run. There is no need to redo clips that already sound good.
+- **F5-TTS** now reduces the level of generated audio when peaks would otherwise clip on export. It also passes the selected nonzero seed through to inference for more repeatable results.
+- **[F5-Polish (multi3)](https://github.com/diodiogod/TTS-Audio-Suite/issues/22)** now loads the correct tokenizer and uses eSpeak NG to process both the reference transcript and the text to speak. Use a Polish recording, its exact transcript and ordinary Polish text. No separate phoneme normalizer is needed. Local Polish2 models keep their own vocabulary, and accented letters no longer cause extra spaces inside words.
+
 ## [6.3.2] - 2026-12-23
 
 ### Fixed

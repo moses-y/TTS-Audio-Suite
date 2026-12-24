@@ -42,7 +42,7 @@ class F5TTSEngineNode(BaseF5TTSNode):
             "required": {
                 "language": (cls.get_available_models_for_dropdown(), {
                     "default": "F5TTS_v1_Base",
-                    "tooltip": "F5-TTS model variant to use. F5TTS_Base is the standard model, F5TTS_v1_Base is improved version, E2TTS_Base is enhanced variant. Note: This was previously called 'model' in individual nodes."
+                    "tooltip": "F5TTS_Base is the standard model, F5TTS_v1_Base is the improved version and E2TTS_Base is an alternative. For F5-Polish (multi3), use a Polish recording, its exact Polish transcript and ordinary Polish text. The engine phonemizes both with eSpeak NG. No separate normalizer is needed. Local Polish2 models use their own character vocabulary."
                 }),
                 "device": (["auto", "cuda", "xpu", "cpu", "mps"], {
                     "default": "auto",
