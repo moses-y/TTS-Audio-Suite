@@ -107,8 +107,14 @@ def hiragana_normalize(text: str) -> str:
         
         return normalized_text
         
-    except ImportError:
-        logger.warning("pykakasi not available - Japanese text processing skipped")
+    except ImportError as exc:
+        # TTS Audio Suite patch: explain how to restore kanji readings on older installs.
+        if any(is_kanji(c) for c in text):
+            logger.warning(
+                "ChatterBox 23-Lang cannot read Japanese kanji without pykakasi (%s). "
+                "Install pykakasi>=2.3.0 in ComfyUI's Python and restart, or enter kana.",
+                exc,
+            )
         return text
 
 

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.3.5] - 2026-12-24
+
+### Fixed
+
+- **ChatterBox Official 23-Lang** could skip Japanese words or produce unrelated speech because the installer omitted `pykakasi`, which converts kanji to hiragana. Both installation methods now include it. If you have an older installation, rerun the Suite installer and restart ComfyUI. If a word still gets the wrong reading, spell that word in kana.
+
+### Changed
+
+- The [original Japanese community model](https://github.com/diodiogod/TTS-Audio-Suite/issues/58) is marked **experimental**. It can produce unrelated speech even with hiragana input. Existing workflows keep their model selection. For Japanese, we recommend **ChatterBox Official 23-Lang Engine** with **v3** and **Japanese** selected.
+
 ## [6.3.4] - 2026-12-24
 
 ### Fixed

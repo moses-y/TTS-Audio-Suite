@@ -32,6 +32,11 @@ class ChatterBoxEngineNode(BaseTTSNode):
     Provides ChatterBox-specific parameters and creates engine adapter for unified nodes.
     """
     
+    JAPANESE_NOTICE = (
+        "The Japanese community model is experimental and may skip words or produce unrelated speech, "
+        "even with kana. For Japanese, use ChatterBox Official 23-Lang Engine with v3 and Japanese selected."
+    )
+
     @classmethod
     def NAME(cls):
         return "⚙️ ChatterBox TTS Engine"
@@ -119,7 +124,7 @@ class ChatterBoxEngineNode(BaseTTSNode):
             "required": {
                 "language": (available_languages, {
                     "default": "English",
-                    "tooltip": "ChatterBox language model to use for text-to-speech generation. Local models are preferred over remote downloads."
+                    "tooltip": "Choose a ChatterBox model. Local files take priority.\n" + cls.JAPANESE_NOTICE
                 }),
                 "device": (["auto", "cuda", "xpu", "cpu", "mps"], {
                     "default": "auto",
@@ -171,6 +176,9 @@ class ChatterBoxEngineNode(BaseTTSNode):
             Tuple containing ChatterBox engine adapter
         """
         try:
+            if language in ("Japanese", "local:Japanese"):
+                print(f"⚠️ {self.JAPANESE_NOTICE}")
+
             # Import the adapter class
             from engines.adapters.chatterbox_adapter import ChatterBoxEngineAdapter
             

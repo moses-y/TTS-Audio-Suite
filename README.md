@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.3.4
+# TTS Audio Suite v6.3.5
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -717,7 +717,7 @@ Welcome to our show! [pause:1s] Today we'll discuss exciting topics.
 - 🇷🇺 **Russian**: Complete model with training artifacts
 - 🇦🇲 **Armenian**: Complete model with unique architecture
 - 🇬🇪 **Georgian**: Complete model with specialized features
-- 🇯🇵 **Japanese**: Uses shared English components with Japanese text processing
+- 🇯🇵 **Japanese (experimental)** can skip words or produce unrelated speech even with hiragana input. For Japanese, use **ChatterBox Official 23-Lang Engine** with **v3** and **Japanese** selected.
 - 🇰🇷 **Korean**: Uses shared English components with Korean text processing
 - 🇳🇴 **Norwegian**: Norwegian ChatterBox model (akhbar/chatterbox-tts-norwegian)
 
@@ -752,6 +752,8 @@ The **Chatterbox Multilingual TTS** (referred to internally as "ChatterBox Offic
 **🌍 Supported Languages (23 total + Vietnamese community finetune):**
 
 Arabic (ar), Danish (da), German (de), Greek (el), English (en), Spanish (es), Finnish (fi), French (fr), Hebrew (he), Hindi (hi), Italian (it), Japanese (ja), Korean (ko), Malay (ms), Dutch (nl), Norwegian (no), Polish (pl), Portuguese (pt), Russian (ru), Swedish (sv), Swahili (sw), Turkish (tr), Chinese (zh)
+
+**For Japanese (ja), we recommend v3** with ordinary Japanese text. ChatterBox 23-Lang uses `pykakasi` to convert kanji to hiragana. On older installations, rerun the Suite installer and restart ComfyUI if the console warns that `pykakasi` is missing. If a word has several readings and the model picks the wrong one, spell that word in kana. For example, write `きょうは` for `今日は` when you mean “today”.
 
 **🇻🇳 Vietnamese (Viterbox)**: Community finetune by Dolly AI 23 with expanded Vietnamese tokenization (dolly-vn/viterbox) - select from model version dropdown
 

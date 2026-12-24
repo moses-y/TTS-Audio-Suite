@@ -896,6 +896,7 @@ class TTSAudioInstaller:
             
             # Bundled engine dependencies (safe)
             "conformer>=0.3.2",      # ChatterBox engine
+            "pykakasi>=2.3.0",       # ChatterBox 23-Lang Japanese kanji readings
             "x-transformers",        # F5-TTS engine  
             "torchdiffeq",          # F5-TTS differential equations
             "wandb",                # F5-TTS logging

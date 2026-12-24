@@ -63,7 +63,7 @@ CHATTERBOX_MODELS = {
         "repo": "niobures/Chatterbox-TTS",
         "format": "safetensors",
         "subdirectory": "ja",
-        "description": "Japanese model - t3_cfg only, uses shared English components",
+        "description": "Experimental Japanese community model. For Japanese speech, use ChatterBox Official 23-Lang v3.",
         "incomplete": True
     },
     "Korean": {
